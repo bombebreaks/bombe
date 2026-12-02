@@ -1,0 +1,202 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.hero.ladder {
+  overflow-x: clip; /* floating labels may reach past a narrow window's edge; never let them scroll the page */
+  --tower-x: 0.71;
+  --tower-y: 0.5;
+  --tower-zoom: 1;
+}
+
+.ladder .copy {
+  width: min(520px, 37vw);
+}
+
+.ladder h1 {
+  font-size: clamp(34px, 3.5vw, 50px);
+}
+
+.ladder h1 .l1 {
+  font-weight: 600;
+}
+
+.ladder h1 .l3 {
+  display: block;
+  font-weight: 300;
+}
+
+.rung-label,
+.tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  will-change: transform;
+  font: 400 12px/1.35 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.rung-label b,
+.tip b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.rung-label .hot,
+.tip .hot {
+  color: var(--cyan);
+}
+
+.rung-label.dim {
+  color: var(--muted); /* the glow behind it is bright: dusk would fall under AA */
+}
+
+.rung-label.under {
+  margin-left: -1px;
+  translate: -100% 0;
+}
+
+.rung-label.sky {
+  color: #8d86d8;
+}
+
+.rung-label.target b {
+  color: var(--ink);
+  background: var(--light-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* The target's live fact stands on its own pill, as the nav's live facts do, so it reads over any part of the glow.
+   On a phone the label floats on darker ground and needs none. */
+@media (min-width: 600px) {
+  .rung-label.target {
+    padding: 3px 11px 3px 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+  }
+}
+
+.tip {
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.tip.on {
+  opacity: 1;
+}
+
+.tip sup,
+.rung-label sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* Below 1280px there is no sure room for the full sky label (beside the tower it would reach the window's edge): it
+   drops the BTC figure, which the rail carries, and keeps naming the line. */
+@media (max-width: 1279px) {
+  .rung-label .sky-more {
+    display: none;
+  }
+}
+
+/* Stacked (see style.css): the tower stands centred in the top half, with room around it for its labels. */
+@media (max-width: 960px), (orientation: portrait) {
+  .hero.ladder {
+    --tower-x: 0.5;
+    --tower-y: 0.27;
+    --tower-zoom: 0.62;
+  }
+
+  .ladder .copy {
+    width: auto;
+  }
+
+  .ladder h1 {
+    font-size: clamp(30px, 8.4vw, 44px);
+  }
+
+  /* the smaller tower brings its line closer under the label; lift the label clear of it, as on the desktop */
+  .rung-label.sky {
+    translate: 0 -6px;
+  }
+}
+
+/* Phones, and short stacked windows (a phone held sideways, a small laptop window), where the top of the small tower
+   meets the nav: only the target keeps its label; the others would crowd the tower, the nav or the window's edge. */
+@media (max-width: 820px), (max-width: 960px) and (max-height: 760px) {
+  .rung-label.sky,
+  .rung-label.under,
+  .rung-label[data-rung="160"] {
+    display: none;
+  }
+}
+
+/* Short windows beside the tower (under ~640px tall): the sky label keeps naming the line and drops the rest, which
+   would run past the window's right edge. */
+@media (min-width: 961px) and (max-height: 640px) {
+  .rung-label .sky-more,
+  .rung-label .sky-tail {
+    display: none;
+  }
+}
+
+/* Near-square windows beside the tower (up to 23:20): the scene is sized by the window's height, so the tower would
+   reach the right edge and its base label the buttons. A step back gives both room. */
+@media (min-width: 961px) and (orientation: landscape) and (max-aspect-ratio: 23/20) {
+  .hero.ladder {
+    --tower-zoom: 0.84;
+  }
+}
+
+/* The smallest phones: the tower moves a little left so the target's label keeps clear of the window's edge. */
+@media (max-width: 374px) {
+  .hero.ladder {
+    --tower-x: 0.46;
+  }
+}
+
+/* Labels follow the camera every frame from script, and the opening's clock fades each in as the light reaches it. */
+html.opening:not(.settled) .hero .rung-label {
+  opacity: 0;
+}
+
+/* Without WebGL2: the same scene, rendered once from this page, and no labels to float. */
+.no-gl .hero.ladder {
+  /* the still is the scene's right 58%, so its middle is the tower: centre it where the live tower would stand */
+  background: var(--ground) url("/tower-still.webp") calc(var(--tower-x) * 100vw - 46.4svh) 0 / auto 100svh no-repeat;
+  background-blend-mode: lighten;
+}
+
+/* Stacked, the live tower stands smaller in the top half (--tower-zoom 0.62, --tower-y 0.27): the still follows it, so the
+   copy below stays on plain ground. */
+@media (max-width: 960px), (orientation: portrait) {
+  .no-gl .hero.ladder {
+    background-size: auto 62svh;
+    background-position: calc(50vw - 28.8svh) -4svh;
+  }
+}
+
+/* A phone held sideways: the stacked tower stands a little lower and smaller, so its top clears the nav. */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
+  .hero.ladder {
+    --tower-y: 0.3;
+    --tower-zoom: 0.55;
+  }
+
+  .no-gl .hero.ladder {
+    background-size: auto 55svh;
+    background-position: calc(50vw - 25.5svh) 2.5svh;
+  }
+}
+
+.no-gl .rung-label,
+.no-gl .tip,
+html:not(.js) .rung-label {
+  display: none;
+}

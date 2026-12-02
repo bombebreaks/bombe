@@ -1,0 +1,30 @@
+{
+ "balanceMicros": 10000000,
+ "entries": [
+  {
+   "id": "ent_00000000-0000-4000-8000-000000000001",
+   "at": "2026-01-01T00:00:00.000Z",
+   "creditsMicros": 10000000,
+   "kind": "deposit",
+   "usdgMicros": 7000000,
+   "txHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+   "token": "[redacted]",
+   "texelWei": null,
+   "payee": "0x0000000000000000000000000000000000000001"
+  }
+ ],
+ "spend": [],
+ "pending": [],
+ "texel": {
+  "creditsMicros": 0,
+  "texelWei": "0"
+ },
+ "refund": {
+  "creditsMicros": 10000000,
+  "usdgMicros": 7000000,
+  "texelCreditsMicros": 0,
+  "texelWei": "0",
+  "blocked": null
+ },
+ "billing": "open"
+}

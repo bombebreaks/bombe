@@ -1,0 +1,138 @@
+<section class="section" id="ladder" aria-labelledby="ladder-title">
+  <div class="wrap">
+    <div class="ld-top">
+      <header class="section-head">
+        <h2 id="ladder-title" data-rise><span>Distance to <em>Satoshi</em>.</span></h2>
+        <p class="sub" data-reveal style="--i: 2">The practice ladder is made of keys other people set, so nobody has to trust that Bombe did not already know them. Bombe works on them live and proves each crack by signing with the found key, which is never published. The record is the biggest key it has cracked, measured against 256&nbsp;bits: the size of Satoshi's keys. <b>Think&nbsp;it's&nbsp;fake? Set&nbsp;it&nbsp;a&nbsp;key.</b></p>
+      </header>
+      <p class="ld-record" data-reveal style="--i: 3"><span class="field">Record</span> <span>starts with the ladder. Until a key someone else set has fallen, nothing on this meter is lit from&nbsp;0.</span></p>
+    </div>
+
+    <!-- The meter: 0 to 256 bits, linear. Its only marks: one GPU's kangaroo estimate as a dim band, #135, #140,
+         #160 and Satoshi's 256. Never #71 (no public key: brute force, another scale). The pin is the visitor's
+         what-if key from the control below, never a record. -->
+    <figure class="ld-meter" data-reveal style="--i: 3">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="halo violet" aria-hidden="true"></div>
+      <div class="ld-scale" aria-hidden="true">
+        <div class="ld-track">
+          <span class="ld-band"></span>
+          <span class="ld-ticks"></span>
+        </div>
+        <div class="rung ld-sky" data-fill></div>
+        <ul class="ld-marks" role="list">
+          <li class="zero" style="--b: 0; --r: 1"><b>0</b> bits</li>
+          <li class="end band" style="--b: 100; --r: 1"><b>90&ndash;100</b><span class="wide"> one GPU, est.</span></li>
+          <li class="end m135" style="--b: 135; --r: 2"><b>#135</b><span class="wide"> solved</span></li>
+          <li class="m140" style="--b: 140; --r: 3"><b>#140</b><span class="wide"> milestone</span></li>
+          <li class="m160" style="--b: 160; --r: 1"><b>#160</b><span class="wide"> 16 BTC</span></li>
+          <li class="end sky" style="--b: 256; --r: 1"><b>256</b><span class="wide"> Satoshi's keys</span></li>
+        </ul>
+        <div class="ld-pin" style="--n: 100">
+          <span class="ld-stem"></span>
+          <span class="ld-bead"></span>
+          <span class="ld-tag data" data-o="tag">100-bit key</span>
+        </div>
+      </div>
+
+      <figcaption class="vh">The meter runs from 0 to 256 bits. Its marks:</figcaption>
+      <dl class="ld-legend" data-reveal style="--i: 4">
+        <div class="band">
+          <dt class="data">90&ndash;100 bits</dt>
+          <dd>One GPU's reach with kangaroo, by Bombe's own estimate: about 90&nbsp;bits in hours, 100&nbsp;bits in about a&nbsp;week.</dd>
+        </div>
+        <div class="m135">
+          <dt class="data">#135 &middot; 135 bits</dt>
+          <dd>Had a public key on chain. Someone else solved it in July&nbsp;2026.</dd>
+        </div>
+        <div class="m140">
+          <dt class="data">#140 &middot; 140 bits</dt>
+          <dd>The lowest open puzzle with a public key, 14&nbsp;BTC: the meter's milestone.</dd>
+        </div>
+        <div class="m160">
+          <dt class="data">#160 &middot; 160 bits</dt>
+          <dd>The biggest puzzle, 16&nbsp;BTC, its public key on&nbsp;chain.</dd>
+        </div>
+        <div class="sky">
+          <dt class="data">256 bits</dt>
+          <dd>Satoshi's keys: full 256&#8209;bit keys.</dd>
+        </div>
+      </dl>
+    </figure>
+
+    <div class="ld-grid">
+      <div class="ld-deck panel" data-reveal style="--i: 1">
+        <h3>Set it a key.</h3>
+        <p class="ld-intro">Pick a key size to see where it lands on the meter and what one GPU would need to crack it. Real keys go in line when the ladder opens, soon after the launch.</p>
+
+        <div class="ld-ctl">
+          <div class="ld-ctl-head">
+            <label class="field" for="ld-bits">Key size</label>
+            <output class="ld-val data" for="ld-bits" data-o="bits" aria-live="off">100 bits</output>
+          </div>
+          <div class="ld-stops" role="group" aria-label="Key size stops">
+            <button type="button" data-b="90" aria-pressed="false">90</button>
+            <button type="button" data-b="100" aria-pressed="true">100</button>
+            <button type="button" data-b="135" aria-pressed="false">#135</button>
+            <button type="button" data-b="140" aria-pressed="false">#140</button>
+            <button type="button" data-b="160" aria-pressed="false">#160</button>
+            <button type="button" data-b="256" aria-pressed="false">256</button>
+          </div>
+          <div class="ld-slider" style="--v: 0.2778">
+            <input id="ld-bits" type="range" min="40" max="256" step="1" value="100" aria-valuetext="100 bits" />
+          </div>
+          <div class="ld-ends data" aria-hidden="true"><span>40 bits</span><span>256 bits</span></div>
+        </div>
+
+        <dl class="ld-out">
+          <div class="row">
+            <dt class="field">Kangaroo steps</dt>
+            <dd class="data"><span class="pow" data-o="pow">2<sup><span class="vh"> to the power of </span>51</sup></span> <span class="words" data-o="steps">about 2.3 quadrillion</span></dd>
+          </div>
+          <div class="row main">
+            <dt class="field">One GPU, estimated</dt>
+            <dd class="data" data-o="time">about 7 days</dd>
+          </div>
+        </dl>
+        <div class="ld-verdicts">
+          <p class="ld-verdict" data-o="verdict">Inside one GPU's estimate band: hours to about a week.</p>
+          <p class="ld-verdict ld-sizer" aria-hidden="true" data-o="sizer"></p>
+        </div>
+        <p class="ld-note">An estimate for one GPU running kangaroo, from Bombe's own figure: 100&nbsp;bits in about a week, which is 2<sup><span class="vh"> to the power of </span>51</sup> steps in 604,800 seconds, about 3.7&nbsp;billion steps a second. An n&#8209;bit key takes about 2<sup><span class="vh"> to the power of </span>n/2&nbsp;+&nbsp;1</sup> steps.</p>
+        <p class="vh" aria-live="polite" data-o="say"></p>
+      </div>
+
+      <div class="ld-how" data-reveal style="--i: 2">
+        <h3>How a rung works</h3>
+        <ol class="ld-steps">
+          <li>
+            <span class="rung" data-fill aria-hidden="true" style="--delay: 0ms"></span>
+            <h4>Set</h4>
+            <p>Someone makes an n&#8209;bit key and keeps it to themselves.</p>
+          </li>
+          <li>
+            <span class="rung" data-fill aria-hidden="true" style="--delay: 140ms"></span>
+            <h4>Prove</h4>
+            <p>They send its public key with a zero&#8209;knowledge proof that it really is n&nbsp;bits and that they hold it. The proof reveals nothing else.</p>
+          </li>
+          <li>
+            <span class="rung" data-fill aria-hidden="true" style="--delay: 280ms"></span>
+            <h4>Burn</h4>
+            <p>They burn $BOMBE to put the key in line.</p>
+          </li>
+          <li>
+            <span class="rung" data-fill aria-hidden="true" style="--delay: 420ms"></span>
+            <h4>Crack</h4>
+            <p>Bombe works on it live, with kangaroo from the public key.</p>
+          </li>
+          <li>
+            <span class="rung" data-fill aria-hidden="true" style="--delay: 560ms"></span>
+            <h4>Sign</h4>
+            <p>If it falls, Bombe signs with the found key, so the setter and anyone else can check the crack. The key is never published.</p>
+          </li>
+        </ol>
+        <p class="ld-rules">Every rung is time&#8209;boxed, and a rung that does not fall is shown as unbroken. It opens soon after the launch.</p>
+      </div>
+    </div>
+  </div>
+</section>

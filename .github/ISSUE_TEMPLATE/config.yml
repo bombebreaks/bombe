@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/bombebreaks/bombe/security/policy
+    about: Report it privately, as the security policy describes. Never post a key in an issue.
+  - name: A question about Bombe or $BOMBE
+    url: https://bombebreaks.com/#faq
+    about: The FAQ answers the common questions, each with a way to check it. Daily posts are on https://x.com/bombebreaks.

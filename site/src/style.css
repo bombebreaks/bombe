@@ -1,0 +1,689 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+@font-face {
+  font-family: "Sora";
+  src: url("/fonts/sora.woff") format("woff");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chivo Mono";
+  src: url("/fonts/chivo-mono.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ground: #07090a;
+  --panel: #0e1314;
+  --line: #1b2423;
+  --line-strong: #2b3736;
+  --text: #f4f8f7;
+  --muted: #a3b4b2;
+  --dim: #748886;
+  --cyan: #35e0d0;
+  --ink: #060708;
+  --light: linear-gradient(90deg, #4f7dff 0%, #35e0d0 55%, #5cf2c0 100%);
+  --light-soft: linear-gradient(100deg, #7e9bff 0%, #8aefe6 50%, #8cf7cf 75%, #7e9bff 100%);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(20px, 5.6vw, 96px);
+  /* the content edge: the page gutter up to 1440px, then the edge of the centred 1280px wrap, so the nav, the hero's
+     copy and rail, and every section share one left and one right edge. 100% resolves where it is used. */
+  --edge: max(var(--pad), calc((100% - 1280px) / 2));
+  --mono: "Chivo Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+  scrollbar-color: var(--line-strong) var(--ground);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--ground);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Sora", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--cyan);
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+/* Navigation */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 76px;
+  padding: 0 var(--edge);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+
+/* past the hero: a ground under the links, no blur (always, without script) */
+.nav.solid,
+html:not(.js) .nav {
+  background-color: var(--ground);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.brand svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  margin-left: 20px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.links a {
+  transition: color 0.25s;
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font: 400 12.5px/1 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pill b {
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cyan);
+  opacity: 0;
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  transition: border-color 0.25s;
+}
+
+.icon-link svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--text);
+}
+
+.icon-link:hover {
+  border-color: var(--line-strong);
+}
+
+/* At 1100px and below the section links fold into a menu: a button drawn like the X link, opening a small panel that
+   stands on the ground under it. The popover gives light dismiss, Esc and the expanded state. */
+.menu-btn {
+  display: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu-btn svg {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.nav:has(.menu:popover-open) .menu-btn {
+  border-color: var(--line-strong);
+}
+
+.menu {
+  inset: 63px var(--pad) auto auto;
+  min-width: 216px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.menu:popover-open {
+  transition:
+    opacity 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.menu a {
+  display: block;
+  padding: 12px 14px;
+  font-size: 15.5px;
+  transition: color 0.25s;
+}
+
+.menu a:hover {
+  color: var(--text);
+}
+
+/* the X link joins the menu where the nav row has no room for its icon (600px and below) */
+.menu .menu-x {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.menu-x svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu:popover-open {
+    transition: none;
+  }
+}
+
+/* A browser without the Popover API would show the panel as plain content in the nav: it gets the nav as it was before
+   the menu, links folded away below 1100px. */
+@supports not selector(:popover-open) {
+  .menu-btn,
+  .menu {
+    display: none !important;
+  }
+}
+
+/* Hero */
+
+.hero {
+  --glyph-x: 0.72;
+  --glyph-y: 0.5;
+  --glyph-h: 0.58;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+}
+
+.stage {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+}
+
+.no-gl .stage {
+  display: none;
+}
+
+/* The scene is drawn on black; its last 18svh fade into the page ground (#07090a), so the hero meets the next
+   section without a step. Sits over the canvas, under the words. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 82svh 0 auto;
+  height: 18svh;
+  background: linear-gradient(rgb(7 9 10 / 0), var(--ground));
+  pointer-events: none;
+}
+
+.copy {
+  width: min(580px, 41vw);
+  margin-left: var(--edge);
+  padding: 110px 0 150px;
+}
+
+h1 {
+  margin: 0 0 26px;
+  font-size: clamp(38px, 4.1vw, 60px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1 .l1,
+h1 .l2,
+h1 > span > span {
+  display: block;
+}
+
+h1 em {
+  font-style: normal;
+  background: var(--light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h1 .l2 {
+  font-weight: 300;
+}
+
+.lede {
+  max-width: 44ch;
+  margin: 0 0 36px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.lede strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  /* a <button> as much as an <a>: the page's Sora, no browser border */
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition:
+    transform 0.35s var(--ease),
+    background-position 0.8s var(--ease),
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn.primary {
+  color: var(--ink);
+  background: var(--light-soft);
+  background-size: 200% 100%;
+  background-position: 0% 0;
+}
+
+.btn.primary:hover {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.btn.ghost:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.rail {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 44px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font: 400 12.5px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.rail div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.rail dt {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.rail dd {
+  margin: 0;
+}
+
+.rail sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* Where the four facts do not fit one row, two even rows of two: never one fact alone on a line. */
+@media (min-width: 821px) and (max-width: 1360px) {
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+[data-live] {
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.4s;
+}
+
+.rail [data-live] {
+  color: var(--cyan);
+}
+
+.pending {
+  opacity: 0.45;
+}
+
+/* The opening (ladder.ts holds its clock). The head script hides the hero's words; on the tower's first frame (html.go)
+   each enters on its own beat, --at from that frame, and once the light is on (html.settled) every element has its
+   plain style back. Without script, or under reduced motion, there is no opening and nothing is hidden. */
+
+html.opening:not(.settled) .reveal {
+  opacity: 0;
+}
+
+html.opening.go:not(.settled) .reveal {
+  animation: open-rise 0.9s var(--ease) calc(var(--at, 0ms) + var(--lag, 0ms)) both;
+}
+
+html.opening.go:not(.settled) .reveal.fade {
+  animation-name: open-fade;
+}
+
+/* The headline rises line by line out of its own floor: each line clips just under its descenders until it lands. */
+html.opening:not(.settled) h1 > span {
+  clip-path: inset(-1em -100vw -0.1em -1em);
+}
+
+html.opening:not(.settled) h1 > span > span {
+  transform: translateY(115%);
+}
+
+html.opening.go:not(.settled) h1 > span > span {
+  animation: open-line 1.05s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--at, 0ms) + var(--lag, 0ms)) both;
+}
+
+/* Stacked, the words sit where the close camera's light still is: they wait for it to clear (ladder.ts lags its labels
+   by the same 300ms). */
+@media (max-width: 960px), (orientation: portrait) {
+  :root {
+    --lag: 300ms;
+  }
+}
+
+/* The open-BTC figure's glow comes on last, once its line stands still. */
+html.opening:not(.settled) .glow-num::after {
+  opacity: 0;
+}
+
+.glow-num::after {
+  transition: opacity 1.2s var(--ease);
+}
+
+/* If the clock never starts (a script that failed to load), the words come in anyway. */
+html.opening:not(.go) .reveal,
+html.opening:not(.go) h1 > span > span {
+  animation: open-failsafe 0.6s var(--ease) 3.5s forwards;
+}
+
+@keyframes open-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 16px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes open-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes open-line {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes open-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Narrower screens */
+
+@media (max-width: 1100px) {
+  .hero {
+    --glyph-x: 0.74;
+    --glyph-h: 0.5;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .menu-btn {
+    display: grid;
+  }
+}
+
+/* The hero stacks (tower in the top half, copy below, the rail in the flow) once the column beside the tower would
+   be too narrow for the headline, and in any portrait window, where the scene (sized by the window's height) would
+   leave the copy no room. */
+@media (max-width: 960px), (orientation: portrait) {
+  .hero {
+    --glyph-x: 0.5;
+    --glyph-y: 0.25;
+    --glyph-h: 0.27;
+    justify-content: flex-start;
+  }
+
+  .copy {
+    width: auto;
+    margin: 0 var(--pad);
+    padding: 49svh 0 36px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 9.4vw, 52px);
+  }
+
+  .lede {
+    max-width: 52ch;
+    font-size: 16.5px;
+    text-wrap: balance;
+  }
+
+  /* in the flow under the copy; a tall window's spare height goes above it, so it still runs along the hero's foot */
+  .rail {
+    position: static;
+    margin: auto var(--pad) 36px;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav {
+    height: 64px;
+  }
+
+  .menu {
+    top: 57px;
+  }
+
+  .rail {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rail div {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* 600px and below: the nav keeps the mark, the live block and the menu; the CA pill leaves (the token section carries
+   it) and the X link moves into the menu. */
+@media (max-width: 600px) {
+  .ca-pill,
+  .x-link {
+    display: none;
+  }
+
+  .menu .menu-x {
+    display: flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .lede {
+    text-wrap: pretty;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* The smallest phones (374px and under): the nav row is short of room, so the block pill keeps its dot and live height,
+   and its word stays for screen readers only. */
+@media (max-width: 374px) {
+  .pill-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,78 @@
+<section class="section" id="crack" aria-labelledby="crack-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="crack-title" data-rise><span>Crack one in your <em>browser</em>.</span></h2>
+      <p class="sub" data-reveal style="--i: 2">Four puzzles that fell years ago and sit empty now. Pick one and this page tries its keys in order until one fits the address: the same check Bombe runs on #71, on one thread instead of a GPU.</p>
+    </header>
+
+    <div class="cr-rig" data-reveal style="--i: 3">
+      <div class="cr-main">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="cr-pick" role="group" aria-label="Puzzle to crack"></div>
+
+        <div class="cr-now">
+          <p class="field">Key being tried</p>
+          <p class="cr-key data" data-cr="key">0x20000</p>
+          <ol class="cr-bits" aria-hidden="true"></ol>
+          <p class="cr-bitnote">Puzzle <span data-cr="n">#18</span>'s key has <span data-cr="bits">18</span> bits, and the first one is always&nbsp;1.</p>
+        </div>
+
+        <div class="cr-range" aria-hidden="true">
+          <div class="cr-bar"><i class="cr-fill"></i><i class="cr-flash"></i></div>
+          <div class="cr-bead"><i></i></div>
+          <div class="cr-ends data"><span data-cr="from">0x20000</span><span data-cr="to">0x3FFFF</span></div>
+        </div>
+
+        <dl class="cr-rail">
+          <div><dt class="field">Keys tried</dt><dd class="data"><b data-cr="tried">0</b> of <span data-cr="total">131,072</span></dd></div>
+          <div><dt class="field">Speed</dt><dd class="data" data-cr="rate">waiting</dd></div>
+          <div><dt class="field">Time</dt><dd class="data" data-cr="time">0.0 s</dd></div>
+        </dl>
+
+        <div class="cr-ctl">
+          <button type="button" class="btn primary" data-cr="go">Start</button>
+          <button type="button" class="btn ghost" data-cr="reset" disabled>Reset</button>
+          <p class="cr-local">Runs only on this device. It takes no address and no key from you.</p>
+        </div>
+      </div>
+
+      <div class="cr-check panel">
+        <h3>Every key, checked</h3>
+        <dl class="cr-steps">
+          <div><dt class="field">Key</dt><dd class="addr" data-cr="k">0x20000</dd></div>
+          <div><dt class="field">Public key, key &times; G</dt><dd class="addr pending" data-cr="pub">&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;</dd></div>
+          <div><dt class="field">Its hash160</dt><dd class="addr pending" data-cr="hash">&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;</dd></div>
+          <div class="cr-target">
+            <dt class="field">Puzzle <span data-cr="n">#18</span>'s address</dt>
+            <dd class="addr"><a data-cr="addr" href="https://blockstream.info/address/1GnNTmTVLZiqQfLbAdp9DVdicEnB5GoERE" target="_blank" rel="noopener">1GnNTmTVLZiqQfLbAdp9DVdicEnB5GoERE</a><span class="vh"> on blockstream.info</span></dd>
+            <dd class="addr cr-th pending" data-cr="target">&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot;</dd>
+          </div>
+        </dl>
+        <div class="cr-verdicts">
+          <p class="cr-verdict" data-cr="verdict">The two hashes must match exactly. One key in the range does.</p>
+          <p class="cr-verdict cr-sizer" aria-hidden="true">The two hashes must match exactly. One key in the range does.</p>
+        </div>
+
+        <div class="cr-result">
+          <div class="cr-said">
+            <p class="cr-head" data-cr="head">Press Start to search puzzle #18.</p>
+            <p class="cr-more" data-cr="more">It was solved long ago; its address is empty.</p>
+          </div>
+          <!-- the longest thing this block ever says (#20's find), held invisible in the same cell, so a find never
+               makes the section taller and nothing below it moves -->
+          <div class="cr-said cr-sizer" aria-hidden="true">
+            <p class="cr-head">Found: key 0xD2C55, after 339,030 keys in 15.0 s.</p>
+            <p class="cr-more">It was solved long ago; its address is empty. One RTX&nbsp;5090 would try those 339,030&nbsp;keys in 83&nbsp;microseconds. #71 has 2<sup>70</sup>&nbsp;keys: about 9,200&nbsp;years for that GPU.</p>
+          </div>
+        </div>
+        <p class="vh" aria-live="polite" data-cr="say"></p>
+
+        <dl class="cr-scale">
+          <div><dt>One RTX 5090</dt><dd class="data">about 4.1 billion keys a second</dd></div>
+          <div><dt>#71 at this page's speed</dt><dd class="data" data-cr="slow">measured once it runs</dd></div>
+          <div><dt>#71 on one RTX 5090</dt><dd class="data">about 9,200 years</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bombe, the AI codebreaker</title>
+    <meta name="description" content="An open-source AI agent cracking Bitcoin's public puzzles from launch, with a daily log and an on-chain receipt. Burn $BOMBE to pick its next move." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bombe" />
+    <meta property="og:url" content="https://bombebreaks.com/" />
+    <link rel="canonical" href="https://bombebreaks.com/" />
+    <meta property="og:title" content="Bombe, the AI codebreaker" />
+    <meta property="og:description" content="An open-source AI agent cracking Bitcoin's public puzzles from launch, with a daily log and an on-chain receipt. Burn $BOMBE to pick its next move." />
+    <meta property="og:image" content="https://bombebreaks.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Bombe logo, a &gt;_ prompt glowing blue, cyan and mint on black, beside the words “The AI codebreaker” and “Bitcoin puzzles / open source / live every day”." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@bombebreaks" />
+    <meta name="twitter:description" content="An open-source AI agent cracking Bitcoin's public puzzles from launch, with a daily log and an on-chain receipt. Burn $BOMBE to pick its next move." />
+    <meta name="twitter:image" content="https://bombebreaks.com/og.png" />
+    <meta name="twitter:image:alt" content="The Bombe logo, a &gt;_ prompt glowing blue, cyan and mint on black, beside the words “The AI codebreaker” and “Bitcoin puzzles / open source / live every day”." />
+    <meta name="theme-color" content="#07090a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/sora.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/chivo-mono.woff" as="font" type="font/woff" crossorigin />
+    <script>
+      document.documentElement.classList.add("js");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("opening");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav reveal fade" style="--at: 1900ms">
+      <a class="brand" href="/" aria-label="Bombe, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="mark-light" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b86ff" />
+              <stop offset=".5" stop-color="#8ef2e9" />
+              <stop offset="1" stop-color="#5cf2c0" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="32" fill="url(#mark-light)" />
+          <path d="M20.6 22 32.25 32 20.6 42" fill="none" stroke="#060708" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="35.25" y="37.25" width="10.5" height="4.2" rx="1" fill="#060708" />
+        </svg>
+        <span>Bombe</span>
+      </a>
+      <nav class="links" aria-label="Sections">
+        <a href="#run">Run</a>
+        <a href="#targets">Targets</a>
+        <a href="#crack">Crack one</a>
+        <a href="#watch">Satoshi Watch</a>
+        <a href="#token">Token</a>
+        <a href="#code">Code</a>
+      </nav>
+      <div class="nav-end">
+        <span class="pill block-pill" title="Latest Bitcoin block">
+          <span class="dot"><span class="pulse"></span></span>
+          <span class="pill-word">Block</span> <b data-live="height" class="pending">&middot;&middot;&middot;</b>
+        </span>
+        <span class="pill ca-pill" title="The token contract is published at launch">CA <b>at launch</b></span>
+        <a class="icon-link x-link" href="https://x.com/bombebreaks" target="_blank" rel="noopener" aria-label="Bombe on X">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.9 10.47 21.08 2.3h-1.7l-6.24 7.09L8.15 2.3H2.4l7.53 10.73L2.4 21.6h1.7l6.59-7.49 5.26 7.49h5.75l-7.8-11.13Zm-2.33 2.65-.76-1.07-6.08-8.5h2.62l4.9 6.85.76 1.07 6.37 8.9h-2.62l-5.2-7.25Z" />
+          </svg>
+        </a>
+        <button class="icon-link menu-btn" type="button" popovertarget="menu" aria-label="Sections">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h15" /></svg>
+        </button>
+        <nav class="menu" id="menu" popover aria-label="Sections">
+          <a href="#run">Run</a>
+          <a href="#targets">Targets</a>
+          <a href="#crack">Crack one</a>
+          <a href="#watch">Satoshi Watch</a>
+          <a href="#token">Token</a>
+          <a href="#code">Code</a>
+          <a class="menu-x" href="https://x.com/bombebreaks" target="_blank" rel="noopener">
+            Follow @bombebreaks
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero ladder" aria-labelledby="hero-title">
+        <canvas class="stage" aria-hidden="true"></canvas>
+
+        <div class="copy">
+          <h1 id="hero-title">
+            <span class="l1" style="--at: 1350ms"><span><span class="glow-num" data-glow="903 BTC"><span data-open-btc>903</span> BTC</span> is locked in</span></span>
+            <span class="l1" style="--at: 1450ms"><span>Bitcoin's puzzles.</span></span>
+            <span class="l2" style="--at: 1530ms"><span>An AI is <em>climbing</em>.</span></span>
+          </h1>
+          <p class="lede reveal" style="--at: 1720ms">
+            160 puzzles, each twice as hard as the one below. Bombe, an open&#8209;source AI agent, works the lowest open
+            one around the clock and posts a daily log with an on&#8209;chain receipt. Burn <strong>$BOMBE</strong> to pick its next move.
+          </p>
+          <div class="ctas reveal" style="--at: 1860ms; --rise: 10px">
+            <a class="btn primary" href="#run">Watch it live</a>
+            <a class="btn ghost" href="https://blockstream.info/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU" target="_blank" rel="noopener">
+              Check #71 on chain
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="rung-label sky" data-rung="257" data-at="start">256 bits &middot; Satoshi's coins<span class="sky-more">, ~1.1M BTC</span><span class="sky-tail"> &middot; watched, never attacked</span></div>
+        <div class="rung-label" data-rung="160"><b>#160</b> <span data-btc="160">16.001</span> BTC</div>
+        <div class="rung-label target" data-rung="71"><b>#71</b> <span class="hot" data-live="p71">7.102</span> BTC &middot; target</div>
+        <div class="rung-label dim under" data-rung="36">#1&ndash;#70 &middot; solved</div>
+        <div class="tip" aria-hidden="true"></div>
+
+        <dl class="rail reveal fade" style="--at: 2150ms" aria-label="Live status">
+          <div>
+            <dt>Target</dt>
+            <dd>Puzzle #71 &middot; <span data-live="p71" class="pending">&middot;&middot;&middot;</span> BTC on chain &middot; 2<sup><span class="vh">to the power of </span>70</sup> keys</dd>
+          </div>
+          <div>
+            <dt>Open</dt>
+            <dd><span data-open-count>77</span> puzzles &middot; <span data-open-btc>903</span> BTC</dd>
+          </div>
+          <div>
+            <dt>Run</dt>
+            <dd data-status="rail-run">starts with the launch</dd>
+          </div>
+          <div>
+            <dt>Satoshi Watch</dt>
+            <dd data-status="rail-watch">~1.1M BTC &middot; still unmoved</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- section:run -->
+      <!-- section:targets -->
+      <!-- section:crack -->
+      <!-- section:odds -->
+      <!-- section:ladder -->
+      <!-- section:safety -->
+      <!-- section:watch -->
+      <!-- section:token -->
+      <!-- section:code -->
+      <!-- section:roadmap -->
+      <!-- section:faq -->
+      <!-- section:close -->
+    </main>
+
+    <!-- section:footer -->
+
+    <script type="module" src="/src/pages/ladder.ts"></script>
+  </body>
+</html>

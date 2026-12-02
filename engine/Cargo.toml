@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[workspace]
+resolver = "3"
+members = ["crates/bombe-core", "crates/bombe-search", "crates/bombe-cuda", "crates/bombe-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+bombe-core = { path = "crates/bombe-core" }
+bombe-search = { path = "crates/bombe-search" }
+bombe-cuda = { path = "crates/bombe-cuda" }
+sha2 = "0.10"
+ripemd = "0.1"
+bs58 = { version = "0.5", default-features = false, features = ["std", "check"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+k256 = { version = "0.13", default-features = false, features = ["arithmetic", "expose-field"] }
+
+# The search and its exhaustive tests are pure arithmetic; unoptimised they run 30x slower.
+# Overflow checks stay on in dev so an arithmetic slip panics in tests instead of skipping keys.
+[profile.dev]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"

@@ -1,0 +1,24 @@
+<section class="section" id="targets" aria-labelledby="targets-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="targets-title" data-rise><span><span data-tg="count">77</span> open puzzles hold <em><span data-tg="btc">903</span> BTC</em>.</span></h2>
+      <p class="sub" data-reveal style="--i: 2">Each puzzle has twice the keys of the one below. Five have a public key on chain: #140, #145, #150, #155 and&nbsp;#160.</p>
+    </header>
+
+    <div class="tg-filters" role="group" aria-label="Show puzzles">
+      <button type="button" aria-pressed="true" data-f="all">All <span data-tg="all">77</span></button>
+      <button type="button" aria-pressed="false" data-f="brute">Brute force <span data-tg="brute">72</span></button>
+      <button type="button" aria-pressed="false" data-f="pub"><span>Public key<span class="tg-long"> on chain</span></span> <span data-tg="pub">5</span></button>
+    </div>
+
+    <!-- two tables, lowest puzzles first, built in targets.ts from the chain snapshot -->
+    <div class="tg-board" id="tg-board">
+      <div class="halo" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="btn ghost tg-more" aria-expanded="false" aria-controls="tg-board">Show all 77</button>
+
+    <p class="tg-note">
+      <span class="tg-src">Read from chain at block <span data-tg="block">978,345</span></span><span class="sep" aria-hidden="true"> &middot; </span><span class="tg-src">#71 updates live</span><span class="sep" aria-hidden="true"> &middot; </span><span class="tg-src"><a href="https://blockstream.info/tx/08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15" target="_blank" rel="noopener">the 2015 transaction on blockstream.info<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a></span>
+    </p>
+  </div>
+</section>

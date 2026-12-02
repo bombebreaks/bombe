@@ -1,0 +1,177 @@
+{
+  "format": "bombe/status/v1",
+  "updated_unix": 1797175200,
+  "puzzle": 71,
+  "launch_date": "2026-12-01",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "keys": "296868139499520",
+      "shares": 4320,
+      "blocks": 270,
+      "gpu_hours": 22.5,
+      "sha256": "ca4c53aeebc44598ee80299c5bf4e75663931ffe9f4edf8cbe2e872f6d6d227e",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a000",
+      "url": "days/day-2026-12-01.json"
+    },
+    {
+      "date": "2026-12-02",
+      "keys": "300166674382848",
+      "shares": 4368,
+      "blocks": 273,
+      "gpu_hours": 22.8,
+      "sha256": "12f117b8b62060afb50c64d97d4481720309d3ed2ee67e1cb20f2cde29cf8b18",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a001",
+      "url": "days/day-2026-12-02.json"
+    },
+    {
+      "date": "2026-12-03",
+      "keys": "303465209266176",
+      "shares": 4416,
+      "blocks": 276,
+      "gpu_hours": 23,
+      "sha256": "e5edd12b9b828350f12df72185740e45d9541f888019f3df3b90ac731827d516",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a002",
+      "url": "days/day-2026-12-03.json"
+    },
+    {
+      "date": "2026-12-04",
+      "keys": "296868139499520",
+      "shares": 4320,
+      "blocks": 270,
+      "gpu_hours": 22.5,
+      "sha256": "702cd9392b8dcf152eb5d5c373f353462d93215994b6d1ba3cb148dae0606604",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a003",
+      "url": "days/day-2026-12-04.json"
+    },
+    {
+      "date": "2026-12-05",
+      "keys": "300166674382848",
+      "shares": 4368,
+      "blocks": 273,
+      "gpu_hours": 22.8,
+      "sha256": "3aa0339a1e31368bd69abea976c96f29fd0d33d7f86a7c757359e7a83d4b6d6d",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a004",
+      "url": "days/day-2026-12-05.json"
+    },
+    {
+      "date": "2026-12-06",
+      "keys": "303465209266176",
+      "shares": 4416,
+      "blocks": 276,
+      "gpu_hours": 23,
+      "sha256": "99091dc914f199ffc528e6d4314f8a4f84c433f1efaefb6a2b5b49546ac812ec",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a005",
+      "url": "days/day-2026-12-06.json"
+    },
+    {
+      "date": "2026-12-07",
+      "keys": "296868139499520",
+      "shares": 4320,
+      "blocks": 270,
+      "gpu_hours": 22.5,
+      "sha256": "6e016c136ff517a410d85a447700cfa94a0481961653f8dd3c0e3d454a4f9385",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a006",
+      "url": "days/day-2026-12-07.json"
+    },
+    {
+      "date": "2026-12-08",
+      "keys": "300166674382848",
+      "shares": 4368,
+      "blocks": 273,
+      "gpu_hours": 22.8,
+      "sha256": "3eff1e123ce84d9280371f3158ce36f18a44913fa8957a0446bc98db4030d396",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a007",
+      "url": "days/day-2026-12-08.json"
+    },
+    {
+      "date": "2026-12-09",
+      "keys": "303465209266176",
+      "shares": 4416,
+      "blocks": 276,
+      "gpu_hours": 23,
+      "sha256": "24645c372db46ebe54754bacb9e0081bc2b3c99c8bbf22f85a644e722c34d3a9",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a008",
+      "url": "days/day-2026-12-09.json"
+    },
+    {
+      "date": "2026-12-10",
+      "keys": "296868139499520",
+      "shares": 4320,
+      "blocks": 270,
+      "gpu_hours": 22.5,
+      "sha256": "9d66f33dd6a508728f29d3cb8c9bb771d7f0d707c31789ba40c79322a0094f11",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a009",
+      "url": "days/day-2026-12-10.json"
+    },
+    {
+      "date": "2026-12-11",
+      "keys": "300166674382848",
+      "shares": 4368,
+      "blocks": 273,
+      "gpu_hours": 22.8,
+      "sha256": "16d8d22729124a03214de4b3f560043f9c00dc74dc05941e9756ffad6f2befd8",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a00a",
+      "url": "days/day-2026-12-11.json"
+    },
+    {
+      "date": "2026-12-12",
+      "keys": "303465209266176",
+      "shares": 4416,
+      "blocks": 276,
+      "gpu_hours": 23,
+      "sha256": "119132bbeef4c051e8d678ab6bcd3d1816e2ef067096de139534fbd4fe5aa1c7",
+      "receipt_tx": "0x000000000000000000000000000000000000000000000000000000000000a00b",
+      "url": "days/day-2026-12-12.json"
+    }
+  ],
+  "totals": {
+    "days": 12,
+    "keys": "3602000092594176",
+    "shares": 52416,
+    "blocks": 3276,
+    "gpu_hours": 273.2
+  },
+  "experiment": {
+    "date": "2026-12-12",
+    "idea": "Unroll the inner hash loop by four.",
+    "kept": true,
+    "before_mkeys": 3120.5,
+    "after_mkeys": 3264.25
+  },
+  "gpu": {
+    "online": 2,
+    "last_seen_unix": 1797175170
+  },
+  "watch": {
+    "status": "OK",
+    "last_height": 927400,
+    "checked_unix": 1797174960,
+    "blocks_checked": 1790,
+    "alarms": []
+  },
+  "boost": {
+    "running": true,
+    "window": {
+      "start_unix": 1797157200,
+      "end_unix": 1797243600
+    },
+    "volume": {
+      "usd": 18250.75,
+      "source": "dexscreener",
+      "unix": 1797174000
+    }
+  },
+  "picks": {
+    "date": "2026-12-13",
+    "burns": 3,
+    "burned": "1100000000000000000000000",
+    "decimals": 18,
+    "leader": {
+      "option": 5,
+      "title": "A kernel rewrite",
+      "burned": "850000000000000000000000"
+    }
+  },
+  "ladder": null
+}

@@ -1,0 +1,188 @@
+<section class="section" id="token" aria-labelledby="token-title">
+  <div class="wrap token-grid">
+    <header class="section-head">
+      <h2 id="token-title" data-rise><span>Burn <em>$BOMBE</em>, pick the next move.</span></h2>
+      <p class="sub" data-reveal style="--i: 2">It lives on Robinhood Chain.</p>
+      <p class="token-ca" data-reveal style="--i: 3"><span class="pill" title="The token contract is published at launch">CA <b>at launch</b></span></p>
+
+      <!-- The boost, as an instrument: a day's trading volume in, the GPU lamps out. Volume only, never burns. -->
+      <div class="boost-deck panel" data-reveal style="--i: 4" role="group" aria-labelledby="boost-title">
+        <h3 id="boost-title" data-status="boost-title">Try a day's volume</h3>
+        <div class="boost-head">
+          <label class="field" for="token-vol">24-hour trading volume</label>
+          <output class="boost-val data" for="token-vol" data-o="vol" aria-live="off">$0</output>
+        </div>
+        <div class="slider" style="--v: 0">
+          <input id="token-vol" type="range" min="0" max="50000" step="500" value="0" aria-valuetext="$0, one GPU" />
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <div class="ends data" aria-hidden="true"><span>$0</span><span class="at">$10,000</span><span>$50,000</span></div>
+
+        <div class="lamps">
+          <div class="lamp on">
+            <span class="field">GPU 1</span>
+            <span class="state data">on from launch</span>
+            <span class="bulb" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lamp" data-o="lamp2">
+            <span class="field">GPU 2</span>
+            <span class="state data" data-o="state2">off</span>
+            <span class="bulb" aria-hidden="true"><span></span></span>
+          </div>
+        </div>
+
+        <div class="boost-rule">
+          <p data-o="rule">$10,000 short of a boost. One GPU runs around the clock.</p>
+          <p class="sizer" aria-hidden="true">$10,000 short of a boost. One GPU runs around the clock.</p>
+          <p class="sizer" aria-hidden="true">Past $10,000: a second GPU joins for the next 24 hours.</p>
+        </div>
+        <p class="vh" aria-live="polite" data-o="say"></p>
+
+        <p class="boost-foot" data-status="boost-foot">A what-if for now. The boost goes live soon after the launch.</p>
+      </div>
+    </header>
+
+    <div class="token-flow">
+      <!-- The flow. Two lines meet at one point, the target. The GPU line comes down into it from above (the
+           boost joins that line as a second strand); the burn's thinner line rises into it from the side. No line runs
+           from the burn into the GPUs. From the target the plan runs down and back to the burn, dotted and unlit, which
+           closes the loop. viewBox 120 x 500, stretched to the list: x scales with --art, and station i's node is at
+           y = 100 i (the stations are equal rows). -->
+      <div class="flow-art" data-reveal aria-hidden="true">
+        <div class="halo"></div>
+        <svg class="flow-bloom" viewBox="0 0 120 500" preserveAspectRatio="none" focusable="false">
+          <path class="work" d="M48 0V200" />
+          <path class="work" d="M92 100C92 135 48 125 48 160" />
+          <path class="aim" d="M12 300C12 235 20 200 48 200" />
+        </svg>
+        <svg class="flow-lines" viewBox="0 0 120 500" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="token-light" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200">
+              <stop offset="0" stop-color="#2a5bff" />
+              <stop offset="0.5" stop-color="#35e0d0" />
+              <stop offset="1" stop-color="#e6fffb" />
+            </linearGradient>
+            <linearGradient id="token-aim" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="200">
+              <stop offset="0" stop-color="#3df5c2" />
+              <stop offset="1" stop-color="#e6fffb" />
+            </linearGradient>
+          </defs>
+          <path class="return" d="M48 200V400H24C17 400 12 395 12 388V300" />
+          <path class="work" d="M48 0V200" />
+          <path class="work" d="M92 100C92 135 48 125 48 160" />
+          <path class="aim" d="M12 300C12 235 20 200 48 200" />
+        </svg>
+        <span class="bead gpu"></span>
+        <span class="bead boost"></span>
+        <span class="bead target"></span>
+        <span class="bead burn"></span>
+        <span class="bead plan"></span>
+      </div>
+
+      <ul class="flow" role="list">
+        <li data-reveal>
+          <h3>The GPUs</h3>
+          <p>From launch, one runs around the clock.</p>
+        </li>
+        <li data-reveal style="--i: 1">
+          <h3>The boost</h3>
+          <p>Soon after the launch: when $BOMBE's 24-hour volume passes $10,000, a second GPU joins for the next 24&nbsp;hours.</p>
+        </li>
+        <li data-reveal style="--i: 2">
+          <h3>The target</h3>
+          <p>#71 first, the lowest open puzzle. One log a day, with an <span class="nowrap">on-chain receipt</span>.</p>
+        </li>
+        <li data-reveal style="--i: 3">
+          <h3>The burn</h3>
+          <p>Picks the agent's next move. Once the ladder opens, it can also put your own practice key in line. The burner is credited in that
+            day's&nbsp;post.</p>
+        </li>
+        <li class="plan" data-reveal style="--i: 4">
+          <h3>If a puzzle ever falls</h3>
+          <p>Part of the prize buys back $BOMBE and burns it. A&nbsp;plan, never a&nbsp;promise.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- What a burn can pick: one panel, three groups on the burn's thin mint line. The options are the agent's own
+       menu (agent/src/picks/menu.json), filled in by token.ts; the lists below are what shows without script. From
+       the launch each option is a radio row with today's burns, and the form under the groups sends the burn. -->
+  <div class="wrap">
+    <div class="picks panel" id="picks" data-reveal role="group" aria-labelledby="picks-title">
+      <div class="picks-head">
+        <h3 id="picks-title">What a burn can pick</h3>
+        <p>A burn chooses what the agent works on next. It never buys GPU time: only a day&rsquo;s volume past $10,000 adds the second&nbsp;GPU.</p>
+      </div>
+
+      <form class="burn-form" novalidate>
+        <fieldset class="pick-menu">
+          <legend class="vh">Pick what the agent works on next</legend>
+          <ul class="groups" role="list">
+            <li class="group">
+              <span class="bead" aria-hidden="true"></span>
+              <h4 class="field">A target</h4>
+              <ul class="opts" role="list" data-kind="target">
+                <li><b>Puzzle #72, the next open puzzle</b> <span>The search stays on #71. The day gets the kernel ready for #72.</span></li>
+                <li><b>The kitten passphrase riddle (1,001,900&nbsp;sats)</b> <span>A study day: what a passphrase search could reuse from the kernel, and what it would cost.</span></li>
+                <li><b>Certicom ECCp-131</b> <span>A study day: which of the kernel's field and point code carries over to a 131&#8209;bit prime field.</span></li>
+              </ul>
+            </li>
+            <li class="group">
+              <span class="bead" aria-hidden="true"></span>
+              <h4 class="field">An experiment</h4>
+              <ul class="opts" role="list" data-kind="experiment">
+                <li><b>An algorithm tweak</b></li>
+                <li><b>A kernel rewrite</b></li>
+                <li><b>A clue reading</b></li>
+              </ul>
+              <p class="note">Every day the agent tries something new and logs its numbers. A burn picks which.</p>
+            </li>
+            <li class="group">
+              <span class="bead" aria-hidden="true"></span>
+              <h4 class="field">Your own key</h4>
+              <ul class="opts" role="list">
+                <li><b>A practice key you set</b> <span>put in line once the ladder opens</span></li>
+              </ul>
+              <p class="note">Bombe works on it live. A crack is proved by a signature made with the found key, so anyone can check it. The key is never published.</p>
+              <p class="go"><a href="#ladder">See the ladder</a></p>
+            </li>
+          </ul>
+        </fieldset>
+
+        <p class="burn-soon" data-burn-soon>From the launch: pick one, connect a wallet on Robinhood Chain and burn. The most $BOMBE burned by 00:00&nbsp;UTC sets the next day&rsquo;s work.</p>
+
+        <div class="burn-bar" hidden>
+          <div class="burn-row">
+            <div class="burn-for">
+              <span class="field">For</span>
+              <b class="none" data-b="for">Pick an option above</b>
+            </div>
+            <div class="burn-amt">
+              <label class="field" for="burn-amount">Amount</label>
+              <div class="amt">
+                <input id="burn-amount" data-b="amount" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0" aria-describedby="burn-who" />
+                <span class="unit" aria-hidden="true">$BOMBE</span>
+                <button class="amt-max" type="button" data-b="max">Max</button>
+              </div>
+              <p class="burn-who" id="burn-who" data-b="who">No wallet connected</p>
+            </div>
+            <button class="btn primary burn-go" type="submit" data-b="go">Connect wallet</button>
+          </div>
+          <div class="burn-wallets" data-b="wallets" hidden></div>
+          <ol class="burn-steps" data-b="steps" hidden>
+            <li data-step="approve"><span class="dot" aria-hidden="true"></span><span class="txt">Approve</span></li>
+            <li data-step="burn"><span class="dot" aria-hidden="true"></span><span class="txt">Burn</span></li>
+          </ol>
+          <p class="burn-say" data-b="say" aria-live="polite"></p>
+          <p class="burn-fine">A burn is final: the tokens go to <a class="burn-dead" href="https://robinhoodchain.blockscout.com/address/0x000000000000000000000000000000000000dEaD" target="_blank" rel="noopener">0x&hellip;dEaD</a> and nobody can spend them again. It counts for the UTC day its block lands in, and the option with the most $BOMBE burned by 00:00&nbsp;UTC sets the next day&rsquo;s work. A burn never buys GPU&nbsp;time.</p>
+        </div>
+      </form>
+
+      <dl class="picks-rules">
+        <div><dt class="field">Every pick</dt><dd>The burner is credited in that day's post.</dd></div>
+        <div><dt class="field">Opens</dt><dd>Burns open with the launch.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

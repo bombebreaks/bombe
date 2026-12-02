@@ -1,0 +1,50 @@
+{
+  "format": "bombe/pick-menu/v1",
+  "version": 1,
+  "license": "AGPL-3.0-only",
+  "rules": "Ids match BombePicks on chain and are never reused. Retire an entry by setting status to retired (and calling retireOption); never delete or renumber one. Any change to an entry's wording bumps version.",
+  "options": [
+    {
+      "id": 1,
+      "kind": "target",
+      "status": "open",
+      "title": "Puzzle #72, the next open puzzle",
+      "task": "Target for the day: Bitcoin puzzle #72, the next open puzzle after #71 (its key lies in [2^71, 2^72)). The search keeps running on #71; this day is about readiness. Read the kernel and its host code and find anything that assumes #71's range or its block layout. If something does, make the smallest change that lets the same kernel serve #72 with identical results for #71, and run build and selftest. If nothing does, change nothing and say so."
+    },
+    {
+      "id": 2,
+      "kind": "target",
+      "status": "open",
+      "title": "The kitten passphrase riddle (1,001,900 sats)",
+      "task": "Target for the day: Corey Phillips' kitten passphrase puzzle (open-crypto-puzzles, checked 2026-08-16). Its 24-word BIP39 seed is published with the puzzle. Only the BIP39 passphrase is missing; the prize address is bc1qcyrndzgy036f6ax370g8zyvlw86ulawgt0246r. The author's clues, quoted: \"Remember, this is not meant to be solved.\" \"if you somehow manage to claim it, congrats!\" \"This address was generated using the kitten image along with a BIP39 passphrase.\" Each guess costs a PBKDF2-HMAC-SHA512 run of 2048 rounds before any secp256k1 work. Do not change the kernel. Read it and reply with the two sentences: which parts of the current kernel a passphrase search could reuse after the PBKDF2 step, and what that step would cost next to one key check."
+    },
+    {
+      "id": 3,
+      "kind": "target",
+      "status": "open",
+      "title": "Certicom ECCp-131",
+      "task": "Target for the day: Certicom's ECCp-131 challenge, an elliptic-curve discrete log over a 131-bit prime field, open since 1997. It is solved with a parallel Pollard rho walk, not a key range search, and its curve is not secp256k1. Do not change the kernel. Read its field and point arithmetic and reply with the two sentences: which routines would carry over to a 131-bit prime field and which are tied to secp256k1's special prime."
+    },
+    {
+      "id": 4,
+      "kind": "experiment",
+      "status": "open",
+      "title": "An algorithm tweak",
+      "task": "Experiment for the day: one algorithm tweak inside the kernel's walk through a block, for example fewer field multiplications per key, a cheaper way to reach the next point, or less work before the hash. Keep every key covered exactly once and every share identical to the CPU reference. Build, selftest, bench; revert if it is not faster."
+    },
+    {
+      "id": 5,
+      "kind": "experiment",
+      "status": "open",
+      "title": "A kernel rewrite",
+      "task": "Experiment for the day: rewrite the kernel's hottest loop for the GPU it runs on (register pressure, memory access pattern, occupancy), keeping its results identical to the CPU reference. A larger change than a tweak is fine if it builds and passes selftest. Bench it against the running kernel and revert if it is not faster."
+    },
+    {
+      "id": 6,
+      "kind": "experiment",
+      "status": "open",
+      "title": "A clue reading",
+      "task": "Experiment for the day: a clue reading, no kernel change. The kitten passphrase puzzle's author wrote, quoted: \"This address was generated using the kitten image along with a BIP39 passphrase.\" and \"Remember, this is not meant to be solved.\" Do not write any file. Reply with the two sentences: the most likely families of passphrase the first clue points to, and how many guesses each family would take."
+    }
+  ]
+}

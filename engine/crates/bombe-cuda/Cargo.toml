@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[package]
+name = "bombe-cuda"
+description = "CUDA backend for the Bombe engine (needs nvcc and the `cuda` feature)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+# Off by default so the workspace builds on machines without nvcc. When on, build.rs compiles
+# the kernel and cudarc drives it (cudarc loads the CUDA driver at runtime via dlopen and reads
+# the toolkit version from nvcc, so nothing CUDA is needed at link time).
+cuda = ["dep:cudarc"]
+
+[dependencies]
+bombe-core.workspace = true
+bombe-search.workspace = true
+cudarc = { version = "0.19.10", default-features = false, features = [
+    "std",
+    "driver",
+    "nvrtc",
+    "fallback-dynamic-loading",
+    "cuda-version-from-build-system",
+], optional = true }

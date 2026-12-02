@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+site/node_modules/
+site/dist/
+
+# A found puzzle key is written to a 0600 *.key file: it must never reach the public repo.
+*.key
+*.key.*

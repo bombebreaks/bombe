@@ -1,0 +1,198 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The climb rail (rail.ts): a thin ladder at the right edge of wide screens that maps the page. Small ticks every
+   9px are the ladder; each section is a longer rung at its place in the scroll; the read stretch is lit; the >_
+   rides at the reader's position. Only where there is a gutter for it, and only once the hero is behind. */
+
+.minimap {
+  --h: min(56vh, 480px);
+  position: fixed;
+  z-index: 9;
+  top: calc(50% - var(--h) / 2 + 20px); /* centred under the nav's 76px */
+  right: 18px;
+  width: 22px;
+  height: var(--h);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s var(--ease),
+    visibility 0s linear 0.5s;
+}
+
+.minimap.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s var(--ease);
+}
+
+/* the ladder: short dim ticks down the right edge */
+.minimap-ticks,
+.minimap-lit-in {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+}
+
+.minimap-ticks {
+  background: repeating-linear-gradient(to bottom, var(--line-strong) 0 1px, transparent 1px 9px);
+}
+
+/* the stretch already read: the same ticks in the tower's light, cooling from cyan to violet. A window slides down
+   over a layer that stays put (two opposite transforms), so the fill never repaints. */
+.minimap-lit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.minimap-lit-in {
+  background: linear-gradient(to bottom, #8ef2e9, #35e0d0 28%, #2a5bff 66%, #6a4bff);
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 9px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 9px);
+  will-change: transform;
+}
+
+.minimap ol {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.minimap li {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  height: 16px;
+}
+
+/* each section: a rung 18px long, dim until the reader passes it, then lit in its place's colour */
+.minimap a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 16px;
+  min-width: 22px;
+  border-radius: 4px;
+}
+
+.minimap a::after {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: #2b3736;
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.minimap li.lit a::after {
+  background: var(--c, var(--cyan));
+  box-shadow: 0 0 8px 0 var(--c, var(--cyan));
+}
+
+/* names: hidden until the rail is hovered or a rung has focus; then each stands left of its rung on the ground */
+.minimap-name {
+  position: absolute;
+  right: 30px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ground);
+  box-shadow: 0 0 0 1px var(--line);
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    color 0.2s;
+  pointer-events: none;
+}
+
+.minimap:hover .minimap-name,
+.minimap a:focus-visible .minimap-name {
+  opacity: 1;
+  transform: none;
+}
+
+.minimap a:hover .minimap-name,
+.minimap a[aria-current] .minimap-name {
+  color: var(--text);
+}
+
+.minimap a:focus-visible {
+  outline-offset: 1px;
+}
+
+/* the reader: the >_ points at the rail where they are; on very wide screens the section's name rides with it */
+.minimap-at {
+  position: absolute;
+  top: -8px;
+  right: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 16px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.minimap-at svg {
+  display: block;
+  width: 15px;
+  height: 12px;
+  filter: drop-shadow(0 0 5px rgb(53 224 208 / 0.55));
+}
+
+.minimap-now {
+  display: none;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* on hover every name is out: the reader's marker steps aside so none of them sits under it */
+.minimap-at {
+  transition: opacity 0.2s;
+}
+
+.minimap:hover .minimap-at {
+  opacity: 0;
+}
+
+@media (min-width: 1560px) {
+  .minimap-now {
+    display: block;
+  }
+}
+
+/* Only where the page has a gutter for it, with script, and never in print. */
+@media (max-width: 1199px), (max-height: 699px) {
+  .minimap {
+    display: none;
+  }
+}
+
+@media print {
+  .minimap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minimap,
+  .minimap.on,
+  .minimap a::after,
+  .minimap-name {
+    transition: none;
+  }
+}

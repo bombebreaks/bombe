@@ -1,0 +1,1142 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #token: what the token does, drawn as light. Two lines meet at one point, the target. The GPU line works
+   it, coming down from the top, with the boost joining it as a second strand on volume days. The burn's thinner line
+   picks it, rising in from the side; burns never feed the GPUs. From the target the plan runs down and back to the
+   burn, dotted and unlit, because it is only a plan. Every rule is scoped to #token, so it outranks the shared
+   section system whatever order the sheets load in. */
+
+#token {
+  --gap: clamp(30px, 3.4vw, 46px); /* between stations */
+  --ny: 14px; /* a node's centre below the top of its station: half the h3 line */
+  --art: 96px; /* the drawing's width; its viewBox is 120 wide, so every x in it scales with this */
+  --lx: 104px; /* where the words start */
+  overflow-x: clip; /* the hot node's light spills wide; it must not widen the page */
+}
+
+#token .token-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 48px clamp(48px, 7vw, 120px);
+}
+
+/* Wide screens: the heading is centred on the stations, so the spare ground splits evenly above and below it and its
+   heading sits level with the stations' first half and the boost instrument with the rest. Sticky keeps the whole
+   column in view while the list scrolls: never under the nav (112px), never past the window's foot (32px). Windows
+   too short for the column let it scroll with the page (max-height 800px, below). */
+#token .section-head {
+  position: sticky;
+  top: 112px;
+  bottom: 32px;
+  align-self: center;
+  margin-bottom: 0;
+}
+
+#token .token-ca {
+  margin: 30px 0 0;
+}
+
+/* The stations are equal rows spaced from inside, so station i's node sits i fifths down the list (plus --ny) and
+   the drawing can be one stretched SVG. The last row's spacing hangs into the section's bottom padding. */
+#token .token-flow {
+  position: relative;
+  margin-bottom: calc(-1 * var(--gap));
+}
+
+#token .flow {
+  position: relative; /* the words paint over the drawing's light */
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#token .flow li {
+  padding: 0 0 var(--gap) var(--lx);
+}
+
+#token .flow h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px; /* twice --ny */
+  letter-spacing: -0.015em;
+}
+
+#token .flow p {
+  max-width: 42ch;
+  margin: 6px 0 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#token .flow .nowrap {
+  white-space: nowrap;
+}
+
+#token .flow .plan h3 {
+  color: var(--muted);
+}
+
+#token .flow .plan p {
+  color: var(--dim);
+  text-wrap: balance;
+}
+
+/* The drawing: from the first node down to a fifth past the last, so y = 100 per station in its viewBox. */
+#token .flow-art {
+  position: absolute;
+  left: 0;
+  top: var(--ny);
+  width: var(--art);
+  height: 100%;
+  transform-origin: 40% 40%; /* the target point (48, 200 in the viewBox): the drawing scales open from there */
+}
+
+#token .flow-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#token .flow-art path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* the work: GPU light, a full bar */
+#token .work {
+  stroke: url(#token-light);
+  stroke-width: 4px;
+}
+
+/* the aim: the burn's line, thinner and mint, because it carries a choice, not power */
+#token .aim {
+  stroke: url(#token-aim);
+  stroke-width: 2px;
+}
+
+/* the light the lines throw: a static blurred copy, like the rung's */
+#token .flow-bloom {
+  filter: blur(12px);
+  opacity: 0.85;
+}
+
+#token .flow-bloom .work {
+  stroke-width: 8px;
+}
+
+#token .flow-bloom .aim {
+  stroke-width: 4px;
+}
+
+#token .return {
+  stroke: #4d5f5d;
+  stroke-width: 2px;
+  stroke-dasharray: 0 7px;
+}
+
+#token .flow-art .halo {
+  --hx: 40%;
+  --hy: 40%;
+  --hs: 640px;
+  --hc: rgba(53, 224, 208, 0.13);
+}
+
+/* Nodes: beads of whatever light the line carries at that point. */
+#token .bead {
+  position: absolute;
+  left: var(--x, 40%); /* x = 48 of 120 */
+  top: var(--y);
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 16px 2px var(--g);
+}
+
+#token .bead.gpu {
+  --y: 0%;
+  --c: #6f95ff;
+  --g: rgba(79, 125, 255, 0.6);
+}
+
+#token .bead.boost {
+  --x: 76.667%; /* x = 92 of 120 */
+  --y: 20%;
+  --c: var(--cyan);
+  --g: rgba(53, 224, 208, 0.55);
+}
+
+/* The target, where both lines land: the hottest point, and the light the section is lit by. */
+#token .bead.target {
+  --y: 40%;
+  --c: var(--core);
+  width: 14px;
+  height: 14px;
+  box-shadow:
+    0 0 18px 4px rgba(120, 250, 236, 0.7),
+    0 0 56px 12px rgba(42, 91, 255, 0.28);
+}
+
+#token .bead.burn {
+  --x: 10%; /* x = 12 of 120 */
+  --y: 60%;
+  --c: var(--mint);
+  --g: rgba(61, 245, 194, 0.5);
+}
+
+#token .bead.plan {
+  --y: 80%;
+  --c: var(--ground);
+  border: 1.5px solid #4d5f5d;
+  box-shadow: none;
+}
+
+/* Entrance: the drawing scales open from the target. */
+html.js #token .flow-art {
+  transition:
+    opacity 1.1s var(--ease),
+    transform 1.6s var(--ease);
+}
+
+html.js #token .flow-art:not(.in) {
+  transform: scale(0.55);
+}
+
+/* The boost panel, under the CA pill: a day's trading volume in, two GPU lamps out. Kept dim so the target stays the
+   brightest point; the lamps are small rungs. */
+
+#token .boost-deck {
+  margin-top: 36px;
+  padding: 24px 28px 22px;
+}
+
+#token .boost-deck h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#token .boost-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#token .boost-val {
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* the slider: a hairline track, its taken part flat cyan, a cold-white thumb, the $10,000 line marked across it */
+#token .slider {
+  --thumb: 22px;
+  position: relative;
+  margin-top: 4px;
+}
+
+#token .slider input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#token .slider input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--cyan), var(--cyan)) 0 0 / calc(var(--v) * (100% - var(--thumb)) + var(--thumb) / 2) 100%
+      no-repeat,
+    var(--line-strong);
+}
+
+#token .slider input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+#token .slider input::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cyan);
+}
+
+#token .slider input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((4px - var(--thumb)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform 0.25s var(--ease);
+}
+
+#token .slider input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+#token .slider input:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+/* the $10,000 line: 20% of the way, measured on the thumb's travel */
+#token .slider .mark,
+#token .ends .at {
+  --at: calc(var(--thumb, 22px) / 2 + 0.2 * (100% - var(--thumb, 22px)));
+}
+
+#token .slider .mark {
+  position: absolute;
+  top: calc(50% - 9px);
+  left: var(--at);
+  width: 2px;
+  height: 18px;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: var(--dim);
+  pointer-events: none;
+}
+
+#token .ends {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dim);
+}
+
+#token .ends .at {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  translate: -50% 0;
+  color: var(--text);
+}
+
+/* the lamps: one rung each, GPU 1 lit from launch, GPU 2 lighting on a boost day */
+#token .lamps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: var(--rule);
+}
+
+#token .lamp {
+  display: grid;
+  gap: 6px;
+}
+
+#token .lamp .state {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+#token .lamp.on .state {
+  color: var(--text);
+}
+
+#token .bulb {
+  position: relative;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #1a2324;
+}
+
+#token .bulb > span,
+#token .bulb > span::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--light-bar);
+}
+
+#token .bulb > span {
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.4s var(--ease);
+}
+
+#token .bulb > span::after {
+  content: "";
+  filter: blur(10px);
+  opacity: 0.6;
+}
+
+#token .lamp.on .bulb > span {
+  transform: none;
+  opacity: 1;
+}
+
+/* the rule in words: every message sits in one cell beside the longest one, held invisible, so nothing moves */
+#token .boost-rule {
+  display: grid;
+  margin-top: 18px;
+}
+
+#token .boost-rule p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+#token .boost-rule .sizer {
+  visibility: hidden;
+}
+
+#token .boost-foot {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+/* What a burn can pick: one panel under the grid, three groups strung on the burn's thin mint line. */
+
+#token .picks {
+  margin-top: clamp(72px, 8vw, 120px);
+  padding: clamp(26px, 3vw, 40px);
+  scroll-margin-top: 96px; /* a link to #picks lands under the nav, not beneath it */
+}
+
+#token .picks-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 12px clamp(48px, 7vw, 120px);
+  align-items: baseline;
+  margin-bottom: clamp(32px, 3.4vw, 44px);
+}
+
+#token .picks-head h3 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+#token .picks-head p {
+  max-width: 54ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#token .groups {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(28px, 3.4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the burn's line: 2px of mint running through the three beads and fading out */
+#token .groups::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3df5c2, rgba(61, 245, 194, 0.55) 70%, rgba(61, 245, 194, 0));
+  box-shadow: 0 0 10px 0 rgba(61, 245, 194, 0.35);
+}
+
+#token .group {
+  position: relative;
+  padding-top: 28px;
+}
+
+#token .group .bead {
+  --x: 4px;
+  --y: 4px;
+  --c: var(--mint);
+  --g: rgba(61, 245, 194, 0.5);
+  width: 9px;
+  height: 9px;
+}
+
+#token .group h4 {
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+
+#token .opts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#token .opts b {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+#token .opts li > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#token .opts .data {
+  color: var(--text);
+}
+
+#token .group .note {
+  max-width: 40ch;
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+#token .group .go {
+  margin: 8px 0 0;
+}
+
+#token .go a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+
+#token .go a:hover {
+  color: var(--cyan);
+  text-decoration-color: currentColor;
+}
+
+#token .picks-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(32px, 4vw, 64px);
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  padding-top: 20px;
+  border-top: var(--rule);
+}
+
+#token .picks-rules div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+#token .picks-rules dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+}
+
+#token .picks-rules dd.data {
+  font-size: 13.5px;
+}
+
+/* The live menu (from launch): each option is a radio row carrying today's burns in the burn's mint light. */
+#token .pick-menu {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#token .opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 0 12px;
+  margin: 0 -12px;
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+#token .opt:hover {
+  background: #111819;
+}
+
+#token .opt input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#token .opt-dot {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+#token .opt:hover .opt-dot {
+  border-color: var(--dim);
+}
+
+#token .opt input:checked + .opt-dot {
+  border-color: var(--cyan);
+  box-shadow:
+    inset 0 0 0 3px var(--panel),
+    inset 0 0 0 8px var(--cyan);
+}
+
+#token .opt input:focus-visible + .opt-dot {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+#token .opt-tally {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 7ch;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* the leader's mark keeps its place on every row, so no amount moves when the lead changes hands */
+#token .opt-lead {
+  visibility: hidden;
+}
+
+#token .opt.lead .opt-lead {
+  visibility: visible;
+}
+
+#token .opts .about {
+  display: block;
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#token .burn-bar [hidden] {
+  display: none;
+}
+
+/* the option's share of the day's burns, drawn in the burn's own mint light; it grows by transform, never by width */
+#token .opt-tally .rung {
+  --h: 3px;
+  background: #0d1314;
+}
+
+#token .opt-tally .rung::before,
+#token .opt-tally .rung::after {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(61, 245, 194, 0.45), #3df5c2);
+  transform: scaleX(var(--p));
+  transition: transform 0.9s var(--ease);
+}
+
+#token .opt-tally .rung::after {
+  filter: blur(6px);
+  opacity: 0.5;
+}
+
+#token .opt-amt {
+  font: 400 12.5px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  text-align: right;
+  white-space: nowrap;
+}
+
+#token .opt.lead .opt-amt {
+  color: var(--text);
+}
+
+/* The burn: what is picked, how much, and the one action. Before the launch one line says how it will work. */
+#token .burn-bar,
+#token .burn-soon {
+  margin: clamp(26px, 2.8vw, 36px) 0 0;
+  padding-top: 24px;
+  border-top: var(--rule);
+}
+
+/* one line before the launch, set on the rules below it rather than under a hairline of its own */
+#token .burn-soon {
+  max-width: 76ch;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#token .burn-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px) auto;
+  gap: 18px clamp(20px, 2.6vw, 36px);
+  align-items: start;
+}
+
+#token .burn-for b {
+  display: block;
+  margin-top: 10px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+#token .burn-for b.none {
+  font-weight: 400;
+  color: var(--dim);
+}
+
+#token .amt {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  margin-top: 6px;
+  padding: 0 8px 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--ground);
+  transition: border-color 0.25s;
+}
+
+#token .amt:focus-within {
+  border-color: var(--cyan);
+}
+
+#token .amt input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 500 17px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+#token .amt input::placeholder {
+  color: var(--dim);
+}
+
+#token .amt input:disabled {
+  cursor: not-allowed;
+}
+
+#token .amt .unit {
+  margin: 0 12px 0 8px;
+  font: 400 12.5px/1 var(--mono);
+  color: var(--dim);
+}
+
+#token .amt-max,
+#token .wallet-pill,
+#token .burn-who button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.35s var(--ease);
+}
+
+#token .amt-max {
+  height: 38px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+#token .amt-max:hover:not(:disabled),
+#token .wallet-pill:hover:not(:disabled),
+#token .burn-who button:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+#token .amt-max:disabled,
+#token .wallet-pill:disabled,
+#token .burn-who button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#token .amt-max:active:not(:disabled),
+#token .wallet-pill:active,
+#token .burn-who button:active {
+  transform: scale(0.97);
+}
+
+#token .burn-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 30px;
+  margin: 8px 0 0 20px;
+  font: 400 12.5px/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+
+#token .burn-who b {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+#token .burn-who button {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#token .burn-go {
+  justify-content: center;
+  /* a long amount wraps inside the pill instead of spilling out of it */
+  height: auto;
+  min-height: 54px;
+  margin-top: 23px; /* the button on the amount field's line: the label's 17px and the field's 6px gap */
+  padding-block: 10px;
+  text-wrap: balance;
+  overflow-wrap: anywhere; /* a 28-digit amount on a 320px phone breaks inside the number, never past the pill */
+}
+
+/* the row's labels sit on a fixed line, so the field and the button meet on one line */
+#token .burn-row .field {
+  display: block;
+  line-height: 17px;
+}
+
+#token .opts b {
+  text-wrap: balance;
+}
+
+#token .burn-go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#token .burn-go:disabled:hover {
+  background-position: 0% 0;
+}
+
+#token .burn-wallets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+#token .burn-wallets > p {
+  flex-basis: 100%;
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+#token .wallet-pill {
+  height: 44px;
+  padding: 0 18px 0 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#token .wallet-pill img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+#token .burn-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#token .burn-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 12.5px/1.4 var(--mono);
+  color: var(--dim);
+}
+
+#token .burn-steps .dot {
+  width: 9px;
+  height: 9px;
+  background: none; /* not the nav's live dot: only the current step is filled */
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+#token .burn-steps li[data-s="now"] {
+  color: var(--text);
+}
+
+#token .burn-steps li[data-s="now"] .dot {
+  border-color: var(--cyan);
+  background: var(--cyan);
+}
+
+#token .burn-steps li[data-s="done"] .dot,
+#token .burn-steps li[data-s="skip"] .dot {
+  border-color: var(--cyan);
+}
+
+#token .burn-steps li[data-s="done"] {
+  color: var(--muted);
+}
+
+#token .burn-steps a,
+#token .burn-say a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+
+#token .burn-steps a:hover,
+#token .burn-say a:hover {
+  color: var(--cyan);
+  text-decoration-color: currentColor;
+}
+
+#token .burn-say {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  overflow-wrap: anywhere; /* a wallet's message can carry a whole address */
+}
+
+/* kept in the page while empty, so a screen reader hears each message as it arrives */
+#token .burn-say:empty {
+  margin: 0;
+}
+
+#token .burn-fine {
+  max-width: 80ch;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+@media (max-width: 1100px) {
+  #token .burn-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #token .burn-for {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  #token .burn-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #token .burn-go {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  #token .burn-who {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #token .opt,
+  #token .opt-dot,
+  #token .opt-tally .rung::before,
+  #token .opt-tally .rung::after,
+  #token .amt-max,
+  #token .wallet-pill,
+  #token .burn-who button {
+    transition: none;
+  }
+}
+
+/* short windows: a sticky column taller than the window would hide its foot, so it scrolls with the page */
+@media (max-height: 800px) {
+  #token .section-head {
+    position: static;
+  }
+}
+
+/* Tablets and phones: the heading on top, the stations full width under it. */
+@media (max-width: 960px) {
+  #token .token-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(48px, 12vw, 64px);
+  }
+
+  #token .section-head {
+    position: static;
+  }
+}
+
+@media (max-width: 820px) {
+  /* the drawing runs on the page gutter, the column the heading and the CA pill start on */
+  #token {
+    --art: 52px;
+    --lx: 60px;
+  }
+
+  #token .flow-art .halo {
+    --hs: 460px;
+  }
+}
+
+/* tablets and phones: the groups stack, so a long line never wraps in a narrow column */
+@media (max-width: 960px) {
+  #token .picks-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* stacked groups: the mint line turns and runs down through the beads */
+  #token .groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-left: 30px;
+  }
+
+  #token .groups::before {
+    top: 4px;
+    bottom: 0;
+    left: 3px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, #3df5c2, rgba(61, 245, 194, 0.55) 70%, rgba(61, 245, 194, 0));
+  }
+
+  #token .group {
+    position: static;
+    padding-top: 0;
+  }
+
+  /* top: auto keeps each bead at its group's first line; left puts it on the line */
+  #token .group .bead {
+    left: 4px;
+    top: auto;
+    margin-top: 7px;
+  }
+
+  #token .group h4 {
+    position: relative;
+  }
+}
+
+@media (max-width: 520px) {
+  #token .boost-deck {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+
+  #token .picks {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  #token .picks-rules div {
+    display: grid;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js #token .flow-art,
+  #token .bulb > span,
+  #token .lamp .state,
+  #token .slider input::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  html.js #token .flow-art:not(.in) {
+    transform: none;
+  }
+}

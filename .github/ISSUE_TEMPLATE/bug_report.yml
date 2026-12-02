@@ -1,0 +1,62 @@
+name: Bug report
+description: Something does not work as the README says it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A security problem goes to the [security policy](https://github.com/bombebreaks/bombe/security/policy), not here.
+
+        Never paste a puzzle key, a wallet key, a seed phrase or an API key. Shares from a ledger or a day log are fine to include.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options:
+        - engine
+        - agent
+        - contracts
+        - site
+        - checker (agent/src/verify.ts or the site)
+        - docs
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: "The commit you ran (`git rev-parse --short HEAD`); for the engine, also `bombe --version`. For the live site: the page URL and the time in UTC."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and the Rust, Node or Foundry version. For the GPU path, also the card, the driver and the CUDA version.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, from a fresh clone if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What happened instead, with the full error or output.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-keys
+    attributes:
+      label: No keys
+      options:
+        - label: This report contains no puzzle key, wallet key, seed phrase or API key.
+          required: true

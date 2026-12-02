@@ -1,0 +1,18 @@
+{
+  "format": "bombe/patoshi-source/v1",
+  "what": "Block heights of the blocks attributed to the Patoshi miner (Sergio Demian Lerner's pattern), as curated by Jameson Lopp",
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/jlopp/bitcoin-utils/45b9eb0f0d71dc7dd66c51fd3058943c1f6df0cb/findPatoshiMiningStreaks.php",
+    "repo": "https://github.com/jlopp/bitcoin-utils",
+    "commit": "45b9eb0f0d71dc7dd66c51fd3058943c1f6df0cb",
+    "commit_date": "2022-09-13",
+    "file": "findPatoshiMiningStreaks.php",
+    "sha256": "0063a387a4e9b29769d56bf20b5990e3a0e02f6dc37aad15a997dd4bd556ec84",
+    "extraction": "the integers of the $patoshiBlocks = array(...) literal, in file order, one per line"
+  },
+  "retrieved": "2026-11-29",
+  "origin": "https://bitslog.com/2013/04/17/the-well-deserved-fortune-of-satoshi-nakamoto/",
+  "heights_file": "heights.txt",
+  "heights_sha256": "33a74d805c95c368636c4a7334e3cff80d8624fd4b0182bde84eca9e4749465f",
+  "count": 21953
+}

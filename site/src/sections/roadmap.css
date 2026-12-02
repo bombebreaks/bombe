@@ -1,0 +1,112 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #roadmap: a ladder of rungs, lit up to where it stands today and dim above. */
+
+#roadmap {
+  overflow-x: clip;
+}
+
+.rm {
+  --rw: clamp(180px, 26vw, 380px); /* every rung the same length, like a real ladder */
+  --gutter: clamp(110px, 11vw, 170px);
+  --lh: 1.45em;
+  display: flex;
+  flex-direction: column-reverse; /* climbed from the bottom: the list reads Now first, the ladder draws it lowest */
+  gap: 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+}
+
+.rm-step h3,
+.rm-step li {
+  font-size: 16px;
+  line-height: var(--lh);
+}
+
+.rm-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rm-step ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-step li {
+  display: grid;
+  grid-template-columns: var(--rw) minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+  padding: 10px 0;
+  color: var(--muted);
+}
+
+.rm-step li > span:last-child {
+  text-wrap: balance; /* no label ends on one word */
+}
+
+.rm .rung {
+  --h: 4px;
+  margin-top: calc((var(--lh) - var(--h)) / 2); /* centred on the label's first line */
+}
+
+.rm-now li {
+  color: var(--text);
+}
+
+.rm-now b {
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+/* the lit rungs throw their light on the ground around them */
+.rm-now .halo {
+  --hx: calc(var(--gutter) + 32px + var(--rw) * 0.55);
+  --hy: 62%;
+  --hs: 760px;
+  --hc: rgba(53, 224, 208, 0.1);
+}
+
+@media (max-width: 860px) {
+  .rm {
+    --rw: 64px;
+    flex-direction: column; /* stubs this short read as a list, not a ladder: keep DOM order, Now first */
+    gap: 30px;
+  }
+
+  .rm-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rm-step h3 {
+    padding: 0 0 6px;
+  }
+
+  .rm-step li {
+    column-gap: 18px;
+  }
+
+  .rm-now .halo {
+    --hx: 40px;
+    --hy: 70%;
+    --hs: 460px;
+  }
+}

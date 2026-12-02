@@ -1,0 +1,10 @@
+{
+  "about": "Bombe's public contracts on Robinhood Chain. The site and `node src/verify.ts` read their addresses here; each is null until it is deployed. The controller takes the same addresses from BOMBE_RECEIPTS, BOMBE_TOKEN, BOMBE_PICKS and BOMBE_PICKS_FROM_BLOCK: keep both in step.",
+  "chain_id": 4663,
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "token": null,
+  "picks": null,
+  "picks_from_block": null,
+  "receipts": "0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50"
+}

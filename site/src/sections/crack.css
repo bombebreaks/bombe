@@ -1,0 +1,495 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #crack: the visitor's browser brute-forces a solved, empty puzzle, live. The range rung is the main light: a bar
+   that fills as the search climbs through the range and flashes white once at the find. The key's bits and the check
+   panel beside it stay dimmer. */
+
+#crack {
+  overflow-x: clip; /* the halo is wider than a phone */
+}
+
+#crack p {
+  margin: 0;
+}
+
+#crack sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+
+html:not(.js) #crack .cr-rig {
+  display: none;
+}
+
+.cr-rig {
+  --p: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(36px, 4.6vw, 72px);
+  align-items: start;
+}
+
+.cr-main {
+  position: relative;
+}
+
+.cr-main .halo {
+  --hx: 50%;
+  --hy: 58%;
+  --hs: 980px;
+}
+
+/* The picker: the targets board's filter pills */
+
+.cr-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(36px, 3.6vw, 52px);
+}
+
+.cr-pick button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: 600 14.5px/1 "Sora", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.cr-pick button span {
+  font: 400 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+
+.cr-pick button:hover {
+  border-color: var(--dim);
+  color: var(--text);
+}
+
+.cr-pick button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--light-soft);
+  color: var(--ink);
+}
+
+.cr-pick button[aria-pressed="true"] span {
+  color: rgba(6, 7, 8, 0.62);
+}
+
+/* The key being tried, and its bits as small lights */
+
+.cr-key {
+  margin-top: 10px !important;
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.cr-bits {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(3px, 0.45vw, 6px);
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cr-bits li {
+  position: relative;
+  height: 30px;
+  border-radius: 6px;
+  background: #121a1b;
+}
+
+.cr-bits li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
+  opacity: 0;
+}
+
+.cr-bits li.on::before {
+  opacity: 1;
+}
+
+.cr-bitnote {
+  margin-top: 12px !important;
+  font-size: 13.5px;
+  color: var(--dim);
+}
+
+/* The range rung */
+
+.cr-range {
+  position: relative;
+  margin-top: clamp(36px, 3.6vw, 52px);
+}
+
+.cr-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 1px 999px 999px 1px;
+  background: #0d1314;
+}
+
+.cr-fill,
+.cr-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(var(--p));
+  transition: transform 0.12s linear;
+}
+
+.cr-fill {
+  background: var(--light-bar);
+}
+
+.cr-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(10px);
+  opacity: 0.6;
+}
+
+/* the find: the filled stretch flashes white once, then stays faintly lit */
+.cr-flash {
+  background: #f4fffd;
+  box-shadow: 0 0 22px rgba(230, 255, 251, 0.7);
+  opacity: 0;
+}
+
+.cr-rig[data-state="found"] .cr-flash {
+  animation: cr-hot 1.8s var(--ease) forwards;
+}
+
+@keyframes cr-hot {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.42;
+  }
+}
+
+/* the search's front: a bead of white light riding the rung */
+.cr-bead {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  transform: translateX(calc(var(--p) * 100%));
+  transition: transform 0.12s linear;
+  pointer-events: none;
+}
+
+.cr-bead i {
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #f4fffd;
+  box-shadow:
+    0 0 10px rgba(244, 255, 253, 0.9),
+    0 0 26px rgba(53, 224, 208, 0.6);
+}
+
+.cr-rig[data-state="idle"] .cr-bead {
+  opacity: 0.5;
+}
+
+.cr-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+/* The readouts: a data rail */
+
+.cr-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: clamp(30px, 3vw, 40px) 0 0;
+  padding-top: 18px;
+  border-top: var(--rule);
+}
+
+.cr-rail dd {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cr-rail b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.cr-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 12px;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.cr-ctl .btn {
+  border-width: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cr-ctl .btn.primary {
+  min-width: 132px;
+  justify-content: center;
+}
+
+.cr-ctl .btn.ghost {
+  border-width: 1px;
+  background: transparent;
+}
+
+.cr-ctl .btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+}
+
+.cr-local {
+  flex: 1 1 220px;
+  margin-left: 10px !important;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+/* The check panel: one key, from number to address */
+
+.cr-check {
+  padding: 28px 30px 26px;
+}
+
+.cr-check h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.cr-steps {
+  margin: 0;
+}
+
+.cr-steps > div {
+  padding: 13px 0;
+  border-bottom: var(--rule);
+}
+
+.cr-steps dd {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.cr-steps a {
+  color: var(--text);
+  transition: color 0.25s;
+}
+
+.cr-steps a:hover {
+  color: var(--cyan);
+}
+
+.cr-steps .cr-th {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.cr-rig[data-state="found"] :is([data-cr="hash"], .cr-th) {
+  color: var(--cyan);
+}
+
+.cr-verdict {
+  padding: 13px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cr-result {
+  display: grid;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: var(--rule);
+}
+
+.cr-result > .cr-said,
+.cr-verdicts > .cr-verdict {
+  grid-area: 1 / 1;
+}
+
+.cr-verdicts {
+  display: grid;
+}
+
+.cr-sizer {
+  visibility: hidden;
+}
+
+.cr-head {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* #crack first: system.css's `.section p { text-wrap: pretty }` outranks .cr-head. Balanced, "in 6.7 s."
+   never ends on a line of its own, and the line count (the sizer's height) stays the same. */
+#crack .cr-head {
+  text-wrap: balance;
+}
+
+.cr-more {
+  margin-top: 6px !important;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cr-scale {
+  margin: 18px 0 0;
+}
+
+.cr-scale > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 9px 0;
+  border-top: var(--rule);
+}
+
+.cr-scale dt {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.cr-scale dd {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* Between 961 and 1179 px some values no longer fit beside their label while others still do: stack
+   every row there, as phones do, so the list never mixes two layouts. Measured with the 30 Nov copy. */
+@media (min-width: 961px) and (max-width: 1179px) {
+  .cr-scale > div {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (max-width: 960px) {
+  .cr-rig {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* a 40-character hash fits one line from about 355 px instead of leaving a 3-character orphan */
+@media (max-width: 380px) {
+  .cr-steps dd {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cr-pick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cr-pick button {
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .cr-bits li {
+    height: 22px;
+    border-radius: 4px;
+  }
+
+  .cr-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cr-rail > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cr-ctl .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .cr-local {
+    flex-basis: 100%;
+    margin-left: 0 !important;
+  }
+
+  .cr-check {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-fill,
+  .cr-flash,
+  .cr-bead {
+    transition: none;
+  }
+
+  .cr-rig[data-state="found"] .cr-flash {
+    animation: none;
+    opacity: 0.42;
+  }
+}
+
+@media (max-width: 520px) {
+  .cr-scale > div {
+    flex-direction: column;
+    align-items: start;
+  }
+}

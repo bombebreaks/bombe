@@ -1,0 +1,457 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #code: the light is one lit panel holding a real command and what it printed. */
+
+#code {
+  overflow-x: clip; /* the halo may spill past the page edge; never into a sideways scroll */
+}
+
+.code-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.code-stage {
+  position: relative;
+}
+
+.code-stage .halo {
+  --hx: 50%;
+  --hy: 62%;
+  --hs: 980px;
+  --hc: rgba(53, 224, 208, 0.11);
+}
+
+.code-panel {
+  isolation: isolate; /* keeps the number's emitted light above the panel's own ground */
+  padding: 26px 32px 32px;
+}
+
+.code-panel > * {
+  position: relative; /* above the panel's pool of light */
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.code-bar h3,
+.code-public h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 15px 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--ground);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    transform 0.35s var(--ease);
+}
+
+.code-copy:hover,
+.code-copy[data-state="copied"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.code-copy:active {
+  transform: scale(0.97);
+}
+
+.code-copy:focus-visible {
+  border-radius: 999px; /* style.css loads after this file; its 8px focus radius would square the pill */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-copy {
+    transition: none;
+  }
+}
+
+.code-copy svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.code-copy .i-done,
+.code-copy[data-state="copied"] .i-copy {
+  display: none;
+}
+
+.code-copy[data-state="copied"] .i-done {
+  display: block;
+}
+
+.code-cmd {
+  margin: 22px 0 0;
+  padding-left: 2ch; /* hanging indent: wrapped lines sit under "curl", so it reads as one command */
+  text-indent: -2ch;
+  font: 400 14px/1.75 var(--mono);
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-cmd span {
+  color: var(--cyan);
+}
+
+.code-out {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: var(--rule);
+}
+
+.code-out p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+}
+
+.code-sats {
+  font: 500 clamp(40px, 4.2vw, 60px) / 1 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.code-unit {
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+.code-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.code-public {
+  padding-top: 35px; /* its heading sits on the panel heading's line: border + padding + (button - heading) / 2 */
+}
+
+.code-public ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule);
+}
+
+.code-public li {
+  padding: 14px 0;
+  border-bottom: var(--rule);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.code-public p {
+  margin: 20px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Check a day's log: the agent's own checker, run in this page. A plain panel, so the lit command above keeps the
+   section's light; its one light is the 3px line that fills as the shares are checked. */
+#code .verify {
+  margin-top: clamp(56px, 6vw, 88px);
+  padding: clamp(26px, 3vw, 40px);
+  scroll-margin-top: 96px;
+}
+
+.verify-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
+.verify-head h3 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.verify-head p {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.verify-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.verify-day {
+  height: 54px;
+  max-width: 100%;
+  padding: 0 46px 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--ground)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6.5 8 10.5 12 6.5' fill='none' stroke='%23a3b4b2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 18px center / 14px;
+  color: var(--text);
+  font: 400 13.5px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+.verify-day:hover {
+  border-color: var(--dim);
+}
+
+.verify-day:focus-visible {
+  border-radius: 999px;
+}
+
+.verify-go .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.verify-rows {
+  margin: clamp(24px, 2.6vw, 32px) 0 0;
+  border-top: var(--rule);
+}
+
+.verify-rows > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 18px;
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: var(--rule);
+}
+
+.verify-rows dd {
+  margin: 0;
+  font: 400 13.5px/1.55 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.verify-rows dd b {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.verify-rows dd a,
+.verify-say a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+
+.verify-rows dd a:hover,
+.verify-say a:hover {
+  color: var(--cyan);
+  text-decoration-color: currentColor;
+}
+
+.verify-rows > div[data-state="fail"] dd {
+  color: var(--text);
+}
+
+.verify-mark {
+  align-self: center;
+  width: 16px;
+  height: 16px;
+}
+
+.verify-mark svg {
+  display: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-state="pass"] > .verify-mark {
+  color: var(--cyan);
+}
+
+[data-state="fail"] > .verify-mark {
+  color: var(--text);
+}
+
+[data-state="skip"] > .verify-mark {
+  color: var(--dim);
+}
+
+[data-state="pass"] > .verify-mark .i-pass,
+[data-state="fail"] > .verify-mark .i-fail,
+[data-state="skip"] > .verify-mark .i-skip {
+  display: block;
+}
+
+/* the shares' progress: a 3px rung that fills by transform as the worker reports */
+.verify-bar {
+  grid-column: 2;
+  --h: 3px;
+  margin-top: 10px;
+  background: #0d1314;
+}
+
+.verify-bar::before,
+.verify-bar::after {
+  width: 100%;
+  transform: scaleX(var(--p));
+  transition: transform 0.25s linear;
+}
+
+.verify-say {
+  min-height: 1.55em;
+  margin: 22px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.verify-cli {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.verify-cli code {
+  font: 400 13px/1.6 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .code-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code-public {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .verify-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  /* room for the result held from the start, so the panel does not jump when the check ends */
+  .verify-rows dd,
+  .verify-say {
+    min-height: calc(2 * 1.55em);
+  }
+}
+
+@media (max-width: 560px) {
+  .verify-say {
+    min-height: calc(3 * 1.55em);
+  }
+
+  .verify-rows > div {
+    grid-template-columns: minmax(0, 1fr) 18px;
+  }
+
+  .verify-rows dt {
+    grid-column: 1 / -1;
+  }
+
+  .verify-bar {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verify-bar::before,
+  .verify-bar::after,
+  .verify-day {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  #code .code-panel {
+    padding: 20px 18px 24px;
+    border-radius: 18px;
+  }
+
+  #code .verify {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .verify-go,
+  .verify-day,
+  .verify-go .btn {
+    width: 100%;
+  }
+
+  .verify-go .btn {
+    justify-content: center;
+  }
+
+  .code-cmd {
+    font-size: 13px;
+  }
+}
+
+/* the smallest phones: the command's URL stays whole and breaks only before the address */
+@media (max-width: 389px) {
+  #code .code-panel {
+    padding-inline: 14px;
+  }
+
+  #code .code-cmd {
+    font-size: 12px;
+  }
+}

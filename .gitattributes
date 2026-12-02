@@ -1,0 +1,4 @@
+# Files checked by their SHA-256: no line-ending conversion on any platform.
+agent/data/patoshi/heights.txt -text
+site/public/logs/** -text
+*.jsonl -text

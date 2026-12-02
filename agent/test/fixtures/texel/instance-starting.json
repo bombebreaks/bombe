@@ -1,0 +1,15 @@
+{
+ "id": "ins_00000000-0000-4000-8000-000000000001",
+ "gpu": "rtx-3090",
+ "status": "starting",
+ "createdAt": "2026-01-01T00:00:00.000Z",
+ "runningAt": null,
+ "endedAt": null,
+ "endReason": null,
+ "rateMicrosPerHour": 500000,
+ "creditsMicros": 8333,
+ "paidSeconds": 60,
+ "diskGb": 50,
+ "ssh": null,
+ "jupyter": null
+}

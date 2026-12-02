@@ -1,0 +1,119 @@
+<section class="section" id="odds" aria-labelledby="odds-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="odds-title" data-rise><span>Why it takes <em>GPUs</em>.</span></h2>
+      <p class="sub" data-reveal style="--i: 2">#71 has no public key on chain, so it is brute force: try keys until one fits. Each puzzle takes twice as long as the one below.</p>
+    </header>
+
+    <figure class="chart" aria-labelledby="odds-chart-title">
+      <div class="halo" aria-hidden="true"></div>
+
+      <div class="deck panel" data-reveal style="--i: 2">
+        <div class="controls">
+          <div class="ctl">
+            <div class="ctl-head">
+              <label class="field" for="odds-gpus">GPUs</label>
+              <output class="ctl-val data" for="odds-gpus" data-o="gpus" aria-live="off">1 GPU</output>
+            </div>
+            <div class="stops" role="group" aria-label="GPU count stops">
+              <button type="button" data-g="1" aria-pressed="true">1 GPU</button>
+              <button type="button" data-g="2" aria-pressed="false">2 GPUs</button>
+              <button type="button" data-g="1000" aria-pressed="false">1,000</button>
+              <button type="button" data-g="100000" aria-pressed="false">100,000</button>
+            </div>
+            <div class="slider" style="--v: 0">
+              <input id="odds-gpus" type="range" min="0" max="500" step="1" value="0" aria-valuetext="1 GPU" />
+              <span class="tick" style="--t: 0" aria-hidden="true"></span>
+              <span class="tick" style="--t: 0.06" aria-hidden="true"></span>
+              <span class="tick" style="--t: 0.6" aria-hidden="true"></span>
+              <span class="tick" style="--t: 1" aria-hidden="true"></span>
+            </div>
+            <p class="note">Bombe runs one GPU from launch, and a second on boost days. Every speed here is one RTX 5090&rsquo;s.</p>
+            <dl class="rate">
+              <div><dt class="field">Keys a second</dt><dd class="data" data-o="ps">4.1 billion</dd></div>
+              <div><dt class="field">Keys a day</dt><dd class="data" data-o="pd">350 trillion</dd></div>
+            </dl>
+          </div>
+
+          <div class="ctl">
+            <div class="ctl-head">
+              <label class="field" for="odds-puzzle">Puzzle</label>
+              <output class="ctl-val data" for="odds-puzzle" aria-live="off"><span data-o="pz">#71</span> <small data-o="bal">7.10 BTC</small></output>
+            </div>
+            <div class="strip" aria-hidden="true"></div>
+            <div class="slider" style="--v: 0">
+              <input id="odds-puzzle" type="range" min="0" max="71" step="1" value="0" aria-valuetext="Puzzle #71" />
+            </div>
+            <div class="ends data" aria-hidden="true"><span data-o="lo">#71</span><span data-o="hi">#159</span></div>
+            <p class="note" data-o="twice">The lowest open puzzle.</p>
+            <dl class="rate">
+              <div><dt class="field">Address</dt><dd class="data"><a class="addr-link" data-o="addr" href="https://mempool.space/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU" target="_blank" rel="noopener">1PWo3J…fsVzXU</a></dd></div>
+              <div><dt class="field">Public key</dt><dd class="data">not on chain</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <dl class="readout">
+          <div class="row main">
+            <dt class="field">Every key</dt>
+            <dd class="data" data-o="all">about 9,200 years</dd>
+          </div>
+          <div class="row">
+            <dt class="field">On average, half that</dt>
+            <dd class="data" data-o="half">about 4,600 years</dd>
+          </div>
+          <div class="row">
+            <dt class="field">Chance of a find per day</dt>
+            <dd class="data" data-o="day">1 in 3.4 million</dd>
+          </div>
+          <div class="row keys">
+            <dt class="field">Keys in the range</dt>
+            <dd class="data"><span data-o="pow">2<sup>70</sup></span> <span class="all" data-o="keys">1,180,591,620,717,411,303,424</span></dd>
+          </div>
+          <p class="beyond" data-o="beyond" hidden>Longer than the universe has existed: about 13.8&nbsp;billion years.</p>
+        </dl>
+      </div>
+
+      <figcaption>
+        <h3 id="odds-chart-title">Time to try every key in <span data-o="pz">#71</span></h3>
+        <p>Each GPU checks about 4.1&nbsp;billion keys a second, the speed of one RTX&nbsp;5090, and no key is tried twice.</p>
+      </figcaption>
+
+      <div class="plot" data-reveal style="--i: 3">
+        <div class="universe" aria-hidden="true" hidden><span>Age of the universe</span></div>
+        <ul class="bars" role="list">
+          <li class="live" style="--p: 0.7928">
+            <span class="name">Your setup: <span data-o="setup">1 GPU on #71</span></span>
+            <span class="val data" data-o="bar">about 9,200 years</span>
+            <span class="beam" aria-hidden="true"><span class="body"></span><span class="cap"></span></span>
+          </li>
+          <li data-ref="1" style="--p: 0.7928">
+            <span class="name">One RTX 5090 on #71</span>
+            <span class="val data">about 9,200 years</span>
+            <span class="beam" aria-hidden="true"><span class="body"></span><span class="cap"></span></span>
+          </li>
+          <li data-ref="1000" style="--p: 0.1928">
+            <span class="name">A thousand GPUs on #71</span>
+            <span class="val data">about 9.2 years</span>
+            <span class="beam" aria-hidden="true"><span class="body"></span><span class="cap"></span></span>
+          </li>
+        </ul>
+        <div class="axis" aria-hidden="true">
+          <span style="--t: 0">1</span>
+          <span style="--t: 0.2">10</span>
+          <span style="--t: 0.4">100</span>
+          <span style="--t: 0.6">1,000</span>
+          <span style="--t: 0.8">10,000</span>
+          <span style="--t: 1">100,000</span>
+        </div>
+        <p class="field scale">Years, log scale</p>
+      </div>
+
+      <p class="vh" aria-live="polite" data-o="say"></p>
+    </figure>
+
+    <p class="reading" data-reveal>A public key on chain lets Pollard's kangaroo cut the work to about its square root. #135 had one, and someone else solved it in July 2026. The lowest open puzzle with one is now #140, and it still needs roughly 2<sup><span class="vh">to the power of </span>70</sup> steps: the same order of work as #71.</p>
+
+    <p class="honest" data-reveal>The odds are small, and nobody can promise a solve. <span>More GPU hours mean more keys tried each day.</span></p>
+  </div>
+</section>

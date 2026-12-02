@@ -1,0 +1,4 @@
+/target
+# A found puzzle key must never reach a commit.
+*.key
+bombe-ledger*.jsonl

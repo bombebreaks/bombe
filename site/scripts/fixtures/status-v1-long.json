@@ -1,0 +1,72 @@
+{
+  "format": "bombe/status/v1",
+  "updated_unix": 1797175200,
+  "puzzle": 71,
+  "launch_date": "2025-11-08",
+  "days": [],
+  "totals": {
+    "days": 400,
+    "keys": "127543348822016000",
+    "shares": 1856000,
+    "blocks": 116000,
+    "gpu_hours": 9876.5
+  },
+  "experiment": {
+    "date": "2026-12-12",
+    "idea": "Unroll the inner hash loop by four.",
+    "kept": true,
+    "before_mkeys": 3120.5,
+    "after_mkeys": 3264.25
+  },
+  "gpu": {
+    "online": 2,
+    "last_seen_unix": 1797175170
+  },
+  "watch": {
+    "status": "ALARM",
+    "last_height": 1234567,
+    "checked_unix": 1797174960,
+    "blocks_checked": 1234567,
+    "alarms": [
+      {
+        "txid": "abababababababababababababababababababababababababababababababab",
+        "height": 1234500,
+        "btc": "50.00000000"
+      },
+      {
+        "txid": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "height": 1234560,
+        "btc": "21000.12345678"
+      },
+      {
+        "txid": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+        "height": 1234566,
+        "btc": "12345.00000001"
+      }
+    ]
+  },
+  "boost": {
+    "running": true,
+    "window": {
+      "start_unix": 1797171600,
+      "end_unix": 1797258000
+    },
+    "volume": {
+      "usd": 1234567.89,
+      "source": "geckoterminal",
+      "unix": 1797174000
+    }
+  },
+  "picks": {
+    "date": "2026-12-13",
+    "burns": 12345,
+    "burned": "987654321000000000000000000",
+    "decimals": 18,
+    "leader": {
+      "option": 2,
+      "title": "The kitten passphrase riddle (1,001,900 sats)",
+      "burned": "500000000000000000000000000"
+    }
+  },
+  "ladder": null
+}

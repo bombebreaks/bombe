@@ -1,0 +1,59 @@
+<section class="section" id="watch" aria-labelledby="watch-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="watch-title" data-rise><span>Satoshi Watch. <span class="l2">Every new&nbsp;block, read only.</span></span></h2>
+      <p class="sub" data-reveal style="--i: 2">
+        Coins mined in 2009 and 2010 in the &ldquo;Patoshi&rdquo; pattern, across about 22,000 blocks attributed to
+        Satoshi. Almost all of them have never moved.
+      </p>
+    </header>
+  </div>
+
+  <figure class="horizon">
+    <div class="horizon-row">
+      <div class="rung horizon-line" data-fill aria-hidden="true"></div>
+      <div class="wrap horizon-band">
+        <p class="watch-copy" data-reveal style="--i: 1">From launch, Satoshi Watch posts a public alarm if any of them moves. Nothing is attacked.</p>
+        <div class="hoard">
+          <p data-reveal><span class="glow-num" data-glow="~1.1M BTC" aria-hidden="true">~1.1M BTC</span><span class="vh">About 1.1 million BTC</span></p>
+          <div class="rung coins" data-fill aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <figcaption class="wrap horizon-notes" data-reveal style="--i: 2"><span>Satoshi's coins<span class="vh">,</span></span><span class="now">block <span data-live="height" class="pending">&middot;&middot;&middot;</span> &middot; now</span></figcaption>
+  </figure>
+
+  <div class="wrap feed">
+    <div class="alarm panel" data-reveal style="--i: 1">
+      <h3><span class="armed" aria-hidden="true"></span><span data-status="watch-head">Alarm: not armed yet.</span></h3>
+      <p data-status="watch-say">Satoshi Watch goes live with the launch. Until then nothing checks these blocks, so no alarm can sound.</p>
+      <dl class="alarm-facts">
+        <div><dt class="field">Coins</dt><dd class="data">~1.1M BTC, Patoshi pattern</dd></div>
+        <div><dt class="field">Their blocks</dt><dd class="data">~22,000, 2009&ndash;2010</dd></div>
+        <div><dt class="field" data-status="watch-moved-label">Watched</dt><dd class="data" data-status="watch-moved">every coin still unspent at launch</dd></div>
+        <div><dt class="field">Blocks checked</dt><dd class="data" data-status="watch-checked">starts with the launch</dd></div>
+        <div><dt class="field">Access</dt><dd class="data">read only</dd></div>
+      </dl>
+    </div>
+
+    <div class="chain" data-reveal style="--i: 2">
+      <div class="chain-head">
+        <h3 id="watch-blocks">The chain right now</h3>
+        <p class="data updated"><span class="dot" aria-hidden="true"></span><span class="pending">&middot;&middot;&middot;</span></p>
+      </div>
+      <table class="blocks" aria-labelledby="watch-blocks">
+        <thead>
+          <tr>
+            <th scope="col" class="field">Block</th>
+            <th scope="col" class="field">Age</th>
+            <th scope="col" class="field">Txs</th>
+            <th scope="col" class="field">Size</th>
+            <th scope="col" class="bar-col"><span class="vh">Size against the 4 MB ceiling</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="data chain-note">Live from public explorers, every minute &middot; bar: size, of 4&nbsp;MB max</p>
+    </div>
+  </div>
+</section>

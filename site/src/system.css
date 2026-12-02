@@ -1,0 +1,292 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The shared section system: every block below the hero is built from these pieces, so the page reads as one
+   world. Light is the only colour; it comes from objects (bars, numbers, the >_), never from glowing borders. */
+
+:root {
+  --blue: #2a5bff;
+  --violet: #6a4bff;
+  --mint: #3df5c2;
+  --core: #f4fffd;
+  --light-text: linear-gradient(90deg, #5b86ff 0%, #35e0d0 52%, #5cf2c0 100%);
+  --light-bar: linear-gradient(90deg, #2a5bff 0%, #35e0d0 62%, #e6fffb 100%);
+  --rule: 1px solid var(--line);
+  --section-pad: clamp(96px, 11vw, 168px);
+}
+
+/* a phone held sideways: the usual padding would leave half of each section change as bare ground */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --section-pad: 56px;
+  }
+}
+
+/* Section scaffold */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: var(--section-pad) var(--pad);
+  scroll-margin-top: 64px;
+}
+
+.section + .section {
+  border-top: var(--rule);
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-head {
+  max-width: 780px;
+  margin-bottom: clamp(44px, 5vw, 76px);
+}
+
+.section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+/* One word of light per heading, like the hero. */
+.section h2 em,
+.light-word {
+  font-style: normal;
+  background: var(--light-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section .sub {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.62;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.section p {
+  text-wrap: pretty;
+}
+
+/* Data voice: Chivo Mono only carries numbers, addresses, keys and field names. */
+
+.data {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.addr {
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* The rung: a bar of light, the page's one motif. Set --p (0..1) for length; it fills when scrolled into view. */
+
+.rung {
+  --p: 1;
+  --h: 4px;
+  position: relative;
+  height: var(--h);
+  border-radius: 999px;
+}
+
+.rung::before,
+.rung::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p) * 100%);
+  border-radius: inherit;
+  transform-origin: left center;
+  transition: transform 1.4s var(--ease) var(--delay, 0ms);
+}
+
+.rung::before {
+  background: var(--light-bar);
+}
+
+/* the light the bar throws: a blurred copy, composited, never animated in size */
+.rung::after {
+  background: var(--light-bar);
+  filter: blur(10px);
+  opacity: 0.55;
+}
+
+.rung.dim::before {
+  background: #1a2324;
+}
+
+.rung.dim::after {
+  display: none;
+}
+
+.rung.track {
+  background: #0d1314;
+}
+
+html.js .rung[data-fill]:not(.in)::before,
+html.js .rung[data-fill]:not(.in)::after {
+  transform: scaleX(0);
+}
+
+/* Surfaces */
+
+.panel {
+  position: relative;
+  border: var(--rule);
+  border-radius: 22px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+/* a panel lit from inside: a soft pool of the brand light near its top edge */
+.panel.lit::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto;
+  height: 80%;
+  background: radial-gradient(closest-side, rgba(53, 224, 208, 0.13), rgba(42, 91, 255, 0.06) 55%, transparent);
+  pointer-events: none;
+}
+
+/* Ambient light behind a section, placed with --hx / --hy (percent), coloured with --hc. */
+.halo {
+  position: absolute;
+  z-index: -1;
+  left: var(--hx, 70%);
+  top: var(--hy, 40%);
+  width: var(--hs, 760px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--hc, rgba(53, 224, 208, 0.12)), transparent);
+  pointer-events: none;
+}
+
+/* A number that gives off light: gradient fill plus a blurred emission copy from data-glow. */
+.glow-num {
+  position: relative;
+  display: inline-block;
+  /* the 0-38.5% and 61.5-100% windows match, so the loop restarts where the sweep ends */
+  background: linear-gradient(100deg, #35e0d0 0%, #5cf2c0 38.5%, #effffc 50%, #35e0d0 61.5%, #5cf2c0 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 7s var(--ease) 1.2s infinite;
+}
+
+.glow-num::after {
+  content: attr(data-glow);
+  content: attr(data-glow) / ""; /* decoration: screen readers hear the number once */
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: inherit;
+  background-size: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: blur(22px);
+  opacity: 0.7;
+  animation: inherit;
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Text for screen readers only. */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Scroll reveal: visible without script; with it, blocks rise once as they enter. */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease) calc(var(--i, 0) * 70ms),
+    transform 1.1s var(--ease) calc(var(--i, 0) * 70ms);
+}
+
+html.js [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* A section's heading is its arrival: it rises out of its own floor as it enters (the heading clips just under its
+   descenders), and its sub follows as an ordinary reveal. */
+html.js [data-rise] {
+  clip-path: inset(-1em -1em -0.1em -1em);
+}
+
+html.js [data-rise] > span {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+html.js [data-rise].in > span {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html.js [data-rise] {
+    clip-path: none;
+  }
+
+  html.js [data-rise] > span {
+    transform: none;
+    transition: none;
+  }
+
+  .rung::before,
+  .rung::after {
+    transition: none;
+  }
+
+  html.js .rung[data-fill]:not(.in)::before,
+  html.js .rung[data-fill]:not(.in)::after {
+    transform: none;
+  }
+
+  .glow-num,
+  .glow-num::after {
+    animation: none;
+  }
+}

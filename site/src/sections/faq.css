@@ -1,0 +1,426 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #faq: the questions people ask first. The heading and a lit panel of live chain values stand left (sticky on wide
+   screens), the answers right. The brightest light is the line beside the open answer; the panel's glow under the
+   halo is dimmer. */
+
+#faq {
+  overflow-x: clip; /* the halo may spill past the page edge; never into a sideways scroll */
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(48px, 6vw, 112px);
+  align-items: start;
+}
+
+.faq-side {
+  position: sticky;
+  top: 112px;
+}
+
+#faq .section-head {
+  margin-bottom: 36px;
+}
+
+.faq-stage {
+  position: relative;
+}
+
+.faq-stage .halo {
+  --hx: 40%;
+  --hy: 30%;
+  --hs: 820px;
+  --hc: rgba(53, 224, 208, 0.1);
+}
+
+/* The panel: live values from chain, then the places anyone can read them. */
+
+.faq-proof {
+  isolation: isolate;
+  padding: 24px 28px 26px;
+}
+
+.faq-proof > * {
+  position: relative; /* above the panel's pool of light */
+}
+
+.faq-proof h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.faq-facts {
+  margin: 0;
+}
+
+.faq-facts > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: var(--rule);
+}
+
+.faq-facts dd {
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.faq-facts sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.faq-note {
+  margin-left: 6px;
+  color: var(--dim);
+}
+
+.faq-hot {
+  color: var(--cyan);
+}
+
+.faq-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  vertical-align: 0.15em;
+}
+
+.faq-tx {
+  margin-left: 6px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: color 0.25s;
+}
+
+.faq-tx:hover {
+  color: var(--cyan);
+}
+
+.faq-facts .faq-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -5px 0;
+}
+
+.faq-pills .faq-note {
+  margin-left: 2px;
+  font-size: 12.5px;
+}
+
+.faq-pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--ground);
+  font: 400 12px/1 var(--mono);
+  color: var(--text);
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.faq-pills a:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.faq-pills svg,
+.faq-chev {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.faq-pills svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* The answers: native details, one open at a time (name="faq"). */
+
+.faq-list {
+  border-top: var(--rule);
+}
+
+.faq-list details {
+  position: relative;
+  border-bottom: var(--rule);
+}
+
+/* a line of light down the open answer, drawn from the top when it opens */
+.faq-list details::before,
+.faq-list details::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e6fffb 0%, #35e0d0 38%, #2a5bff 100%);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.faq-list details::after {
+  filter: blur(8px);
+  opacity: 0.6;
+}
+
+/* the light the line throws across its answer */
+.faq-list details[open] {
+  background: linear-gradient(90deg, rgba(53, 224, 208, 0.055), rgba(42, 91, 255, 0.02) 45%, transparent 75%);
+}
+
+.faq-list details[open]::before,
+.faq-list details[open]::after {
+  transform: none;
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 16px 4px 16px 28px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.faq-chev {
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+  transition:
+    transform 0.4s var(--ease),
+    color 0.25s;
+}
+
+.faq-list summary:hover .faq-chev,
+.faq-list details[open] .faq-chev {
+  color: var(--cyan);
+}
+
+.faq-list details[open] .faq-chev {
+  transform: rotate(180deg);
+}
+
+.faq-a {
+  padding: 0 48px 24px 28px;
+}
+
+/* opening: the answer's content rises in, once; the box itself never animates its height */
+.faq-list details[open] > .faq-a {
+  animation: faq-in 0.6s var(--ease);
+}
+
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.faq-a p {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.faq-a sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+
+.faq-a .faq-check {
+  margin-top: 12px;
+}
+
+.faq-check a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+
+.faq-check a.data {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.faq-check a:hover {
+  color: var(--cyan);
+  text-decoration-color: currentColor;
+}
+
+.faq-foot {
+  margin: 20px 0 0 28px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+/* narrower two-column screens: the link rows put their label above the pills, so the pills never wrap */
+@media (min-width: 1001px) and (max-width: 1360px) {
+  .faq-proof {
+    padding-inline: 22px;
+  }
+
+  .faq-facts > div:has(.faq-pills) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .faq-facts .faq-pills {
+    margin: 0;
+  }
+}
+
+/* short windows: a sticky column taller than the window would hide its last rows, so it scrolls with the page */
+@media (max-height: 800px) {
+  .faq-side {
+    position: static;
+  }
+}
+
+/* stacked: the answers come right after the heading, the panel after them */
+@media (max-width: 1000px) {
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .faq-side {
+    display: contents;
+  }
+
+  #faq .section-head {
+    order: 0;
+  }
+
+  .faq-list {
+    order: 1;
+  }
+
+  .faq-stage {
+    order: 2;
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .faq-proof {
+    padding: 20px 18px 22px;
+  }
+
+  .faq-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .faq-list summary {
+    min-height: 60px;
+    padding-left: 20px;
+  }
+
+  .faq-q {
+    font-size: 16.5px;
+  }
+
+  .faq-a {
+    padding: 0 8px 22px 20px;
+  }
+
+  .faq-a p {
+    font-size: 15.5px;
+  }
+
+  .faq-foot {
+    margin-left: 20px;
+  }
+
+  .faq-facts .faq-pills {
+    margin: 2px 0 0;
+  }
+}
+
+/* touch: every link a full 44px target */
+@media (pointer: coarse) {
+  .faq-pills a {
+    height: 44px;
+  }
+
+  .faq-facts .faq-pills {
+    margin: 0;
+  }
+
+  .faq-check a {
+    min-height: 44px;
+  }
+
+  .faq-tx {
+    display: inline-block;
+    padding: 12px 0;
+    margin-block: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list details::before,
+  .faq-list details::after,
+  .faq-chev {
+    transition: none;
+  }
+
+  .faq-list details[open] > .faq-a {
+    animation: none;
+  }
+}

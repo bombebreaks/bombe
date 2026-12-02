@@ -1,0 +1,99 @@
+<section class="section" id="code" aria-labelledby="code-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="code-title" data-rise><span>Don't trust the site. Check the <em>chain</em>.</span></h2>
+      <p class="sub" data-reveal style="--i: 2">
+        Every puzzle balance on this page is read from Bitcoin. Paste one line into a terminal and read #71 straight
+        from a public explorer.
+      </p>
+    </header>
+
+    <div class="code-grid">
+      <div class="code-stage" data-reveal style="--i: 1">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="panel lit code-panel">
+          <div class="code-bar">
+            <h3>Check #71 yourself</h3>
+            <button class="code-copy" type="button">
+              <svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
+              <svg class="i-done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre class="code-cmd"><code>curl -s https://blockstream.info/api/address/<wbr><span>1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU</span> | jq '.chain_stats.funded_txo_sum - .chain_stats.spent_txo_sum'</code></pre>
+          <div class="code-out">
+            <span class="field">Returned 28 Nov 2026</span>
+            <p>
+              <span class="glow-num code-sats" data-glow="710196696">710196696</span>
+              <span class="code-unit">satoshis = 7.10196696 BTC</span>
+            </p>
+          </div>
+          <p class="code-status" role="status"></p>
+        </div>
+      </div>
+
+      <div class="code-public" data-reveal style="--i: 2">
+        <h3>Open source at launch</h3>
+        <ul>
+          <li>The agent</li>
+          <li>The GPU code</li>
+          <li>The ladder tools, when the ladder opens</li>
+          <li>Satoshi Watch</li>
+          <li>This site and the receipt checker</li>
+        </ul>
+        <p>All of it under AGPL-3.0. The repository goes public with the launch.</p>
+      </div>
+    </div>
+
+    <!-- Check a day's log: the agent's own checker (agent/src/check.ts, the code behind `node agent/src/verify.ts`)
+         run in this page on the published log, its receipt on Robinhood Chain and the day's burns. Before the first
+         log it checks the RTX 5090 test block, which was never anchored. -->
+    <div class="verify panel" id="verify" data-reveal role="group" aria-labelledby="verify-title">
+      <div class="verify-head">
+        <div>
+          <h3 id="verify-title">Check a day's log</h3>
+          <p>Your browser downloads the log, hashes it, reads its receipt on Robinhood Chain and re&#8209;checks every share, with the same code as the command-line checker.</p>
+        </div>
+        <div class="verify-go">
+          <label class="vh" for="verify-day">Which log</label>
+          <select id="verify-day" class="verify-day">
+            <option value="test">RTX 5090 test · 30 Nov 2026</option>
+          </select>
+          <button class="btn primary" type="button" data-v="go">Check it</button>
+        </div>
+      </div>
+
+      <dl class="verify-rows">
+        <div data-row="file" data-state="wait">
+          <dt class="field">Log</dt>
+          <dd><span class="pending">&middot;&middot;&middot;</span></dd>
+          <span class="verify-mark" aria-hidden="true"><svg class="i-pass" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg><svg class="i-fail" viewBox="0 0 16 16"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" /></svg><svg class="i-skip" viewBox="0 0 16 16"><path d="M4.5 8H11.5" /></svg></span>
+        </div>
+        <div data-row="receipt" data-state="wait">
+          <dt class="field">Receipt</dt>
+          <dd><span class="pending">&middot;&middot;&middot;</span></dd>
+          <span class="verify-mark" aria-hidden="true"><svg class="i-pass" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg><svg class="i-fail" viewBox="0 0 16 16"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" /></svg><svg class="i-skip" viewBox="0 0 16 16"><path d="M4.5 8H11.5" /></svg></span>
+        </div>
+        <div data-row="blocks" data-state="wait">
+          <dt class="field">Blocks</dt>
+          <dd><span class="pending">&middot;&middot;&middot;</span></dd>
+          <span class="verify-mark" aria-hidden="true"><svg class="i-pass" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg><svg class="i-fail" viewBox="0 0 16 16"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" /></svg><svg class="i-skip" viewBox="0 0 16 16"><path d="M4.5 8H11.5" /></svg></span>
+        </div>
+        <div data-row="shares" data-state="wait">
+          <dt class="field">Shares</dt>
+          <dd><span class="pending">&middot;&middot;&middot;</span></dd>
+          <span class="verify-mark" aria-hidden="true"><svg class="i-pass" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg><svg class="i-fail" viewBox="0 0 16 16"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" /></svg><svg class="i-skip" viewBox="0 0 16 16"><path d="M4.5 8H11.5" /></svg></span>
+          <span class="rung verify-bar" style="--p: 0" aria-hidden="true"></span>
+        </div>
+        <div data-row="burns" data-state="wait">
+          <dt class="field">Burns</dt>
+          <dd><span class="pending">&middot;&middot;&middot;</span></dd>
+          <span class="verify-mark" aria-hidden="true"><svg class="i-pass" viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg><svg class="i-fail" viewBox="0 0 16 16"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5" /></svg><svg class="i-skip" viewBox="0 0 16 16"><path d="M4.5 8H11.5" /></svg></span>
+        </div>
+      </dl>
+
+      <p class="verify-say" data-v="say" aria-live="polite"></p>
+      <p class="verify-cli">The same check in a terminal: <code data-v="cli">npm ci --prefix agent &amp;&amp; node agent/src/verify.ts --offline site/public/logs/test-rtx5090-2026-11-30.json</code></p>
+    </div>
+  </div>
+</section>

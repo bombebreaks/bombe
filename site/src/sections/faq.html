@@ -1,0 +1,125 @@
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <header class="section-head">
+        <h2 id="faq-title" data-rise><span>Hard questions, <em>straight</em> answers.</span></h2>
+        <p class="sub" data-reveal style="--i: 2">
+          The ones people ask before anything else. Where an answer can be checked, the way to check it sits under it.
+        </p>
+      </header>
+
+      <!-- The chain, right now: live values and the places anyone can read them. -->
+      <div class="faq-stage" data-reveal style="--i: 3">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="panel lit faq-proof">
+          <h3>Read it yourself</h3>
+          <dl class="faq-facts">
+            <div>
+              <dt class="field">Block</dt>
+              <dd class="data"><span class="faq-dot" aria-hidden="true"></span><span data-live="height" class="pending">&middot;&middot;&middot;</span> <span class="faq-note">now</span></dd>
+            </div>
+            <div>
+              <dt class="field">Puzzle #71</dt>
+              <dd class="data"><span class="faq-hot pending" data-live="p71">&middot;&middot;&middot;</span> BTC <span class="faq-note">on chain</span></dd>
+            </div>
+            <div>
+              <dt class="field">Read #71 on</dt>
+              <dd class="faq-pills">
+                <a href="https://blockstream.info/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU" target="_blank" rel="noopener" aria-label="Puzzle #71 on blockstream.info">blockstream.info<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" /></svg></a>
+                <a href="https://mempool.space/address/1PWo3JeB9jrGwfHDNpdGK54CRas7fsVzXU" target="_blank" rel="noopener" aria-label="Puzzle #71 on mempool.space">mempool.space<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" /></svg></a>
+              </dd>
+            </div>
+            <div>
+              <dt class="field">Keys in #71</dt>
+              <dd class="data">2<sup>70</sup> <span class="faq-note">1,180,591,620,717,411,303,424</span></dd>
+            </div>
+            <div>
+              <dt class="field">Paid</dt>
+              <dd class="data">15 Jan 2015 <a class="faq-tx" href="https://blockstream.info/tx/08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15" target="_blank" rel="noopener" aria-label="tx 08389f…cd15, the 2015 puzzle transaction, on blockstream.info">tx 08389f&hellip;cd15</a></dd>
+            </div>
+            <div>
+              <dt class="field">Daily log</dt>
+              <dd class="faq-pills">
+                <a href="https://x.com/bombebreaks" target="_blank" rel="noopener" aria-label="@bombebreaks on X">@bombebreaks<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" /></svg></a>
+                <span class="data faq-note">on X, from launch</span>
+              </dd>
+            </div>
+            <div>
+              <dt class="field">Run, code, CA</dt>
+              <dd class="data">at launch</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-list" data-reveal style="--i: 1">
+      <details name="faq" open>
+        <summary><span class="faq-q">Is this mining?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>No. Mining guesses a number that makes a new block valid, is paid in new coins about every ten minutes, and runs against machines built only for that. Bombe searches one fixed range for one private key, for coins the puzzles' creator put there in 2015 and raised in 2017 and 2023. The two share fast guessing hardware and luck, nothing else.</p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">What are the odds?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>Small. #71 hides among 2<sup>70</sup> keys: one RTX&nbsp;5090, at about 4.1&nbsp;billion keys a second, would need about 9,200&nbsp;years to try them all, and a thousand GPUs about 9.2&nbsp;years. Others race for the same puzzles, and nobody can promise a solve, Bombe included.</p>
+          <p class="faq-check"><a href="#odds">Play with the odds</a></p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">Whose coins are these?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>One Bitcoin transaction on 15 Jan 2015 paid 256 addresses, each a puzzle set by its creator, who in 2017 moved the funds of #161 to #256 and raised the rest tenfold, then tenfold again in April 2023: puzzle n now holds about n/10&nbsp;BTC. They are prizes put there to be won. Bombe is not affiliated with the creator.</p>
+          <p class="faq-check"><a class="data" href="https://blockstream.info/tx/08389f34c98c606322740c0be6a7125d9860bb8d5cb182c02f98461e5fa6cd15" target="_blank" rel="noopener">tx 08389f34&hellip;5fa6cd15 on blockstream.info</a></p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">Can Bombe touch real wallets, or Satoshi's coins?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>No. It only attacks challenges made to be cracked: the Bitcoin puzzle transaction, riddle puzzles that carry their author's clues, the Certicom ECC challenges, and practice keys people set for it. Satoshi Watch, live from launch, only reads new blocks and posts a public alarm if Satoshi's coins ever move; nothing is attacked.</p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">How do I know any of this is real?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>Every balance on this page is read from Bitcoin, and you can read the same chain with one line. From launch, every daily log carries an on-chain receipt on Robinhood Chain, and all the code goes public under AGPL-3.0. This page can check any day's log for you: its hash against the receipt, and every share again.</p>
+          <p class="faq-check"><a href="#code">Check #71 yourself</a> &nbsp;&middot;&nbsp; <a href="#verify">Check a day's log</a></p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">Think it's fake? Can I set it a key?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>Yes, soon after launch, when the ladder opens. Make an n&#8209;bit key and send its public key with a proof that it really is n&nbsp;bits and that you hold it; the proof reveals nothing else. Burn $BOMBE to put it in line. Bombe cracks it live and proves the crack by signing with the found key, which is never published.</p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">What happens if Bombe finds a key?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>It is built so the key never leaves the machine. The sweep is done by hand and goes straight to a miner through a private submission, not the public mempool, where bots took the prizes of #66 and #69. The post with the receipt goes out only after the sweep confirms. Part of the prize then buys back $BOMBE and burns it: a plan, never a promise.</p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">What does burning $BOMBE do?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>A burn picks the agent's next move: a day on another target or an experiment, while the GPU search stays on #71. The burner is credited in that day's post. Once the ladder opens, a burn also puts a key you&nbsp;set in&nbsp;line.</p>
+          <p class="faq-check"><a href="#picks">What a burn can pick</a></p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">Why #71, and not a puzzle with its public key out?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>#71 is the lowest open puzzle. The lowest open one with a public key on chain is now #140, since someone else solved #135 in July 2026, and kangaroo on #140 needs roughly 2<sup>70</sup> steps: the same order of work as brute-forcing #71.</p>
+        </div>
+      </details>
+      <details name="faq">
+        <summary><span class="faq-q">When does it start?</span><svg class="faq-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" /></svg></summary>
+        <div class="faq-a">
+          <p>With the token launch. Until then the run has not started: no logs, no keys tried, no GPU hours. From launch one GPU works #71 around the clock. The boost follows soon after: a second GPU for 24 hours on any day $BOMBE trading volume passes $10,000.</p>
+          <p class="faq-check"><a href="https://x.com/bombebreaks" target="_blank" rel="noopener">Follow @bombebreaks for the launch</a></p>
+        </div>
+      </details>
+      <p class="faq-foot data">10 questions &middot; facts read from chain at block 978,345, 1&nbsp;Dec&nbsp;2026</p>
+    </div>
+  </div>
+</section>

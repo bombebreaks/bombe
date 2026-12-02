@@ -1,0 +1,19 @@
+{
+  "name": "bombe-agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=25"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/secp256k1": "3.2.0",
+    "viem": "2.58.8"
+  }
+}

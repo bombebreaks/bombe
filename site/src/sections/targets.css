@@ -1,0 +1,392 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #targets: the board. Every open puzzle in two real tables; each row's rung of light grows with n and takes the hero
+   tower's colour at that height, so the board reads as the tower laid flat, with #71 near-white and brightest. */
+
+#targets {
+  --colgap: clamp(40px, 5.5vw, 80px);
+  /* the puzzle, BTC and keys columns and the gap after each; the rung takes the rest, n/160 of it */
+  --w1: 50px;
+  --w2: 64px;
+  --w3: 52px;
+  --gap: 14px;
+  overflow-x: clip; /* the halo is wider than a phone */
+}
+
+#targets .sub {
+  text-wrap: balance;
+}
+
+/* Filters */
+
+#targets .tg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 44px;
+}
+
+#targets .tg-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 14px/1 "Sora", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+#targets .tg-filters button span[data-tg] {
+  font: 400 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+
+/* the count in the board's cyan: the filter is the legend */
+#targets .tg-filters button[data-f="pub"]:not([aria-pressed="true"]) span[data-tg] {
+  color: var(--cyan);
+}
+
+#targets .tg-filters button:hover {
+  border-color: var(--dim);
+  color: var(--text);
+}
+
+#targets .tg-filters button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--light-soft);
+  color: var(--ink);
+}
+
+#targets .tg-filters button[aria-pressed="true"] span[data-tg] {
+  color: rgba(6, 7, 8, 0.62);
+}
+
+/* The board */
+
+#targets .tg-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: var(--colgap);
+}
+
+/* the light #71 throws on the glass */
+#targets .tg-board .halo {
+  --hx: 30%;
+  --hy: 48px;
+  --hs: 1000px;
+  --hc: rgba(53, 224, 208, 0.09);
+}
+
+#targets .tg-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: 400 13px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+#targets .tg-table th,
+#targets .tg-table td {
+  height: 30px;
+  padding: 0 var(--gap) 0 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+#targets .tg-table th:last-child,
+#targets .tg-table td:last-child {
+  padding-right: 0;
+}
+
+#targets .tg-table thead tr {
+  border-bottom: var(--rule);
+}
+
+#targets .tg-table thead th,
+#targets .tg-table thead td {
+  height: auto;
+  padding-bottom: 12px;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+#targets .tg-table thead > tr > :nth-child(1) {
+  width: calc(var(--w1) + var(--gap));
+}
+
+#targets .tg-table thead > tr > :nth-child(2) {
+  width: calc(var(--w2) + var(--gap) + 8px);
+}
+
+#targets .tg-table thead > tr > :nth-child(3) {
+  width: calc(var(--w3) + var(--gap));
+}
+
+/* BTC sits right under its header, so the decimal points line up; 8px more air keeps BTC and KEYS apart */
+#targets .tg-table thead th:nth-child(2),
+#targets .tg-table td.tg-btc {
+  padding-right: calc(var(--gap) + 8px);
+  text-align: right;
+}
+
+/* air between the header rule and the first row */
+#targets .tg-table tbody tr:first-child > * {
+  height: 38px;
+  padding-top: 8px;
+}
+
+#targets .tg-table tbody tr {
+  transition: opacity 0.45s var(--ease);
+}
+
+/* the five exposed keys are marked by their number */
+#targets .tg-table tr[data-kind="pub"] th {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+#targets .tg-keys {
+  color: var(--muted);
+}
+
+#targets .tg-keys sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+#targets .tg-hot {
+  color: var(--cyan);
+}
+
+/* one track per row: the rung, and #71's tag just past its end */
+#targets .tg-track {
+  display: grid;
+  align-items: center;
+}
+
+#targets .tg-track > * {
+  grid-area: 1 / 1;
+}
+
+#targets .tg-table .rung {
+  --h: 3px;
+  width: calc(var(--n) / 160 * 100%);
+}
+
+#targets .tg-table .rung::before,
+#targets .tg-table .rung::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--c) 42%, transparent),
+    var(--c) 70%,
+    color-mix(in srgb, var(--c) 55%, #fff)
+  );
+}
+
+#targets .tg-table .rung::after {
+  filter: blur(6px);
+  opacity: 0.4;
+}
+
+/* #71: a thicker rung with a stronger glow, near-white like its rung in the hero (the colour is set in targets.ts) */
+#targets .is-target .rung {
+  --h: 4px;
+}
+
+#targets .is-target .rung::after {
+  inset: -8px auto -8px 0;
+  filter: blur(12px);
+  opacity: 1;
+}
+
+/* the hero's target pill */
+#targets .tg-tag {
+  justify-self: start;
+  margin-left: calc(var(--n) / 160 * 100% + 12px);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--light-soft);
+  font: 500 11.5px/1.35 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* a filter dims the rows it leaves out, so nothing on the page moves */
+#targets .tg-table tr[aria-hidden="true"] {
+  opacity: 0.14;
+}
+
+/* only a phone folds the board; a real button, so it drops the browser's own fill and font */
+#targets .tg-more {
+  display: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* the board and its controls are built and wired by script: without it they would be dead, so they stay out */
+html:not(.js) #targets :is(.tg-filters, .tg-board, .tg-more) {
+  display: none;
+}
+
+/* Source */
+
+#targets .tg-note {
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: var(--rule);
+  font: 400 12.5px/1.7 var(--mono);
+  color: var(--dim);
+}
+
+#targets .tg-note a {
+  color: var(--muted);
+  transition: color 0.25s;
+}
+
+#targets .tg-note a:hover {
+  color: var(--cyan);
+}
+
+#targets .tg-note svg {
+  width: 11px;
+  height: 11px;
+  margin-left: 5px;
+  vertical-align: -1px;
+}
+
+/* One column */
+/* wider than a phone, a source line never breaks inside its link */
+@media (min-width: 521px) {
+  #targets .tg-src {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  #targets .tg-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #targets .tg-board .halo {
+    --hx: 50%;
+    --hs: 760px;
+  }
+
+  /* the halves read as one list: the second keeps its header for screen readers only */
+  #targets .tg-table + .tg-table thead tr {
+    border: 0;
+  }
+
+  #targets .tg-table + .tg-table thead th,
+  #targets .tg-table + .tg-table thead td {
+    height: 0;
+    padding: 0;
+  }
+
+  #targets .tg-table + .tg-table thead span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  #targets .tg-table + .tg-table tbody tr:first-child > * {
+    height: 30px;
+    padding-top: 0;
+  }
+
+  /* filtered rows leave instead of dimming: a dimmed row far below the fold would hide the result */
+  #targets .tg-table tr[aria-hidden="true"] {
+    display: none;
+  }
+
+  /* the first twelve rows until asked for all */
+  #targets .tg-board:not(.all) .tg-table:first-of-type tbody tr:nth-child(n + 13),
+  #targets .tg-board:not(.all) .tg-table + .tg-table {
+    display: none;
+  }
+
+  #targets .tg-more {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  #targets .tg-more[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  /* the three filters share one row: "Public key 5", tighter pills */
+  #targets .tg-filters {
+    gap: 8px;
+  }
+
+  #targets .tg-filters button {
+    gap: 8px;
+    padding: 0 13px;
+  }
+
+  #targets .tg-long {
+    display: none;
+  }
+
+  #targets {
+    --w1: 44px;
+    --w2: 58px;
+    --w3: 46px;
+    --gap: 10px;
+  }
+
+  #targets .tg-table {
+    font-size: 12.5px;
+  }
+
+  /* one source per line, so no item breaks in the middle */
+  #targets .tg-src {
+    display: block;
+  }
+
+  #targets .sep {
+    display: none;
+  }
+}
+
+/* the smallest phones (360px and under): the filters still fit one row */
+@media (max-width: 374px) {
+  #targets .tg-filters,
+  #targets .tg-filters button {
+    gap: 6px;
+  }
+
+  #targets .tg-filters button {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #targets .tg-table tbody tr {
+    transition: none;
+  }
+}

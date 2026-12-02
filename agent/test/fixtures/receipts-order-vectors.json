@@ -1,0 +1,506 @@
+[
+ {
+  "seed": "bombe-v1",
+  "bits": 1,
+  "step": "0",
+  "block": "0"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 1,
+  "step": "1",
+  "block": "1"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 2,
+  "step": "0",
+  "block": "3"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 2,
+  "step": "1",
+  "block": "1"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 2,
+  "step": "2",
+  "block": "2"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 2,
+  "step": "3",
+  "block": "0"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 4,
+  "step": "0",
+  "block": "3"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 4,
+  "step": "1",
+  "block": "2"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 4,
+  "step": "2",
+  "block": "11"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 4,
+  "step": "3",
+  "block": "1"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 4,
+  "step": "8",
+  "block": "6"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 4,
+  "step": "15",
+  "block": "7"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 7,
+  "step": "0",
+  "block": "99"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 7,
+  "step": "1",
+  "block": "74"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 7,
+  "step": "2",
+  "block": "31"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 7,
+  "step": "3",
+  "block": "121"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 7,
+  "step": "64",
+  "block": "86"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 7,
+  "step": "127",
+  "block": "58"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 11,
+  "step": "0",
+  "block": "358"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 11,
+  "step": "1",
+  "block": "1203"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 11,
+  "step": "2",
+  "block": "1181"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 11,
+  "step": "3",
+  "block": "1054"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 11,
+  "step": "1024",
+  "block": "766"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 11,
+  "step": "2047",
+  "block": "1430"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 16,
+  "step": "0",
+  "block": "2282"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 16,
+  "step": "1",
+  "block": "52713"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 16,
+  "step": "2",
+  "block": "46614"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 16,
+  "step": "3",
+  "block": "34326"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 16,
+  "step": "32768",
+  "block": "61724"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 16,
+  "step": "65535",
+  "block": "49324"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 23,
+  "step": "0",
+  "block": "990362"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 23,
+  "step": "1",
+  "block": "4591222"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 23,
+  "step": "2",
+  "block": "7794712"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 23,
+  "step": "3",
+  "block": "3658853"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 23,
+  "step": "4194304",
+  "block": "2965079"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 23,
+  "step": "8388607",
+  "block": "5654401"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 30,
+  "step": "0",
+  "block": "646528987"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 30,
+  "step": "1",
+  "block": "394602730"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 30,
+  "step": "2",
+  "block": "204453722"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 30,
+  "step": "3",
+  "block": "210395562"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 30,
+  "step": "536870912",
+  "block": "921682998"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 30,
+  "step": "1073741823",
+  "block": "463491614"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 31,
+  "step": "0",
+  "block": "611315494"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 31,
+  "step": "1",
+  "block": "1851343458"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 31,
+  "step": "2",
+  "block": "643299367"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 31,
+  "step": "3",
+  "block": "1934181121"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 31,
+  "step": "1073741824",
+  "block": "376859508"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 31,
+  "step": "2147483647",
+  "block": "1235120917"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 39,
+  "step": "0",
+  "block": "493476771041"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 39,
+  "step": "1",
+  "block": "426031943001"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 39,
+  "step": "2",
+  "block": "300016850637"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 39,
+  "step": "3",
+  "block": "217050549010"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 39,
+  "step": "274877906944",
+  "block": "547708245011"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 39,
+  "step": "549755813887",
+  "block": "194421926002"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 49,
+  "step": "0",
+  "block": "554190758133331"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 49,
+  "step": "1",
+  "block": "214381060522031"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 49,
+  "step": "2",
+  "block": "348037454261544"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 49,
+  "step": "3",
+  "block": "302390392851358"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 49,
+  "step": "281474976710656",
+  "block": "213986713258253"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 49,
+  "step": "562949953421311",
+  "block": "292820358456215"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 63,
+  "step": "0",
+  "block": "7167503474529082788"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 63,
+  "step": "1",
+  "block": "4810657954369258499"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 63,
+  "step": "2",
+  "block": "6210916085785697623"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 63,
+  "step": "3",
+  "block": "4497093126684729288"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 63,
+  "step": "4611686018427387904",
+  "block": "4701793517564471694"
+ },
+ {
+  "seed": "bombe-v1",
+  "bits": 63,
+  "step": "9223372036854775807",
+  "block": "3152205647729590249"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 3,
+  "step": "0",
+  "block": "4"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 3,
+  "step": "1",
+  "block": "3"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 3,
+  "step": "2",
+  "block": "7"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 3,
+  "step": "3",
+  "block": "1"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 3,
+  "step": "4",
+  "block": "5"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 3,
+  "step": "7",
+  "block": "2"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 30,
+  "step": "0",
+  "block": "331057043"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 30,
+  "step": "1",
+  "block": "333887026"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 30,
+  "step": "2",
+  "block": "912892631"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 30,
+  "step": "3",
+  "block": "556034569"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 30,
+  "step": "536870912",
+  "block": "262726114"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 30,
+  "step": "1073741823",
+  "block": "524536737"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 32,
+  "step": "0",
+  "block": "2114347381"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 32,
+  "step": "1",
+  "block": "3947169018"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 32,
+  "step": "2",
+  "block": "1964735483"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 32,
+  "step": "3",
+  "block": "1750847674"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 32,
+  "step": "2147483648",
+  "block": "1602176472"
+ },
+ {
+  "seed": "0000000000000000000203b4c1",
+  "bits": 32,
+  "step": "4294967295",
+  "block": "1173775990"
+ }
+]

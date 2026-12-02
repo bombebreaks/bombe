@@ -1,0 +1,56 @@
+<section class="section" id="safety" aria-labelledby="safety-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="safety-title" data-rise><span>If a key falls,<br>the coins move <em>first</em>.</span></h2>
+      <p class="sub" data-reveal style="--i: 2">When a solver broadcasts the spend the normal way, it reveals the public key, and bots finish the now-small search with kangaroo.</p>
+    </header>
+
+    <!-- The fork. One line of light leaves a found key; the public road branches up, stays dark and stops; the
+         private road runs on, lit, to its end. viewBox x = thousandths of the width, y = desktop px. -->
+    <figure class="fork" data-reveal style="--i: 2">
+      <div class="halo" aria-hidden="true"></div>
+      <svg class="fork-glow" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M10 120H990" clip-path="url(#safety-wipe)" />
+      </svg>
+      <svg class="fork-art" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="safety-light" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="990" y2="0">
+            <stop offset="0" stop-color="#2a5bff" />
+            <stop offset="0.62" stop-color="#35e0d0" />
+            <stop offset="1" stop-color="#e6fffb" />
+          </linearGradient>
+          <clipPath id="safety-wipe"><rect class="wipe" width="1000" height="160" /></clipPath>
+        </defs>
+        <g clip-path="url(#safety-wipe)">
+          <path class="dark" d="M200 120C273 120 273 40 346 40H600" />
+          <path class="lit" d="M10 120H990" />
+        </g>
+      </svg>
+      <span class="spark src" aria-hidden="true"></span>
+      <span class="spark end" aria-hidden="true"></span>
+      <figcaption>
+        <p class="trap"><b>Public mempool</b> <span>outbid by bots in&nbsp;seconds, like #66&nbsp;and&nbsp;#69</span></p>
+        <ol class="route" role="list" aria-label="How Bombe is built to move a found key">
+          <li class="at-key"><b>A found key</b> <span>Bombe is built to keep it on the machine.</span></li>
+          <li class="at-miner"><b>Private submission to a miner</b> <span>The sweep skips the public mempool.</span></li>
+          <li class="at-post"><b>Post after it confirms</b> <span>The receipt goes out with it.</span></li>
+        </ol>
+      </figcaption>
+    </figure>
+
+    <div class="lines">
+      <div class="lines-head" data-reveal>
+        <h3>Lines it never crosses</h3>
+        <p>Bombe works only on challenges made to be cracked: the 2015 puzzles, riddle puzzles that carry their author's
+          clues, the Certicom ECC challenges, and a practice ladder of keys other people set. The code goes public at
+          launch, so anyone can check.</p>
+      </div>
+      <ul role="list" data-reveal style="--i: 1">
+        <li>Attacking anything not made to be cracked.</li>
+        <li>Touching real people's wallets.</li>
+        <li>Attacking Satoshi's coins: Satoshi Watch only reads them.</li>
+        <li>Publishing found keys, API keys or wallet keys.</li>
+      </ul>
+    </div>
+  </div>
+</section>

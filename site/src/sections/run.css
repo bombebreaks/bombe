@@ -1,0 +1,220 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* #run: the target, puzzle #71, with its facts and the run status beside it; the daily loop as one line of light with
+   four stations. */
+
+#run {
+  --gap-block: clamp(88px, 9vw, 136px);
+  overflow-x: clip; /* the halo is wider than a phone */
+}
+
+#run sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Status, in the hero rail's idiom: a field name, then the plain fact; it closes the column beside the figure */
+
+#run .run-about .run-state {
+  display: flex;
+  align-items: baseline;
+  gap: 12px; /* the field name beside the fact, as in the rail; wrapped lines stay under the fact */
+  margin: 30px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#run .run-state b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* The target */
+
+#run .run-target {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(300px, 400px);
+  justify-content: space-between;
+  align-items: end;
+  gap: 36px clamp(40px, 6vw, 96px);
+}
+
+#run .run-target .halo {
+  --hx: 21%;
+  --hy: 44%;
+  --hs: 980px;
+  --hc: rgba(53, 224, 208, 0.1);
+}
+
+#run .run-figure {
+  margin: 0;
+}
+
+#run .glow-num {
+  margin-left: -0.03em;
+  font-size: clamp(92px, 11.4vw, 184px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+#run .run-cap {
+  display: block;
+  margin-top: 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#run .run-about p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+#run .run-hot {
+  font-weight: 500;
+  color: var(--cyan);
+}
+
+#run .run-addr {
+  font: 400 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  color: var(--text);
+  transition: color 0.25s;
+}
+
+#run .run-addr:hover {
+  color: var(--cyan);
+}
+
+#run .run-addr svg {
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  color: var(--dim);
+}
+
+/* The daily loop */
+
+#run .run-line {
+  --drop: 40px;
+  position: relative;
+  margin-top: var(--gap-block);
+  padding-top: var(--drop);
+}
+
+#run .run-line > .rung {
+  --h: 3px;
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+#run .run-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#run .run-steps li {
+  position: relative;
+}
+
+/* stations fade in place as the line draws through them; they do not rise off the line */
+html.js #run .run-steps li[data-reveal] {
+  transform: none;
+}
+
+/* a station: a plain point on the line, which carries the light */
+#run .run-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(1.5px - var(--drop) - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--core);
+  box-shadow: 0 0 0 5px rgba(53, 224, 208, 0.1);
+}
+
+#run .run-steps h4 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+#run .run-steps p {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* Narrower screens */
+
+@media (max-width: 960px) {
+  #run .run-target {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  #run .run-about {
+    max-width: 560px;
+  }
+
+  /* the line of light turns vertical and the stations stack along it */
+  #run .run-line {
+    padding: 0 0 0 34px;
+  }
+
+  #run .run-line > .rung {
+    inset: 8px auto 8px 4px;
+    width: 2px;
+    height: auto;
+  }
+
+  #run .run-line > .rung::before,
+  #run .run-line > .rung::after {
+    width: 100%;
+    background: linear-gradient(180deg, #2a5bff 0%, #35e0d0 62%, #e6fffb 100%);
+    transform-origin: center top;
+  }
+
+  html.js #run .run-line > .rung[data-fill]:not(.in)::before,
+  html.js #run .run-line > .rung[data-fill]:not(.in)::after {
+    transform: scaleY(0);
+  }
+
+  #run .run-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  #run .run-steps li::before {
+    left: -34px;
+    top: 7px;
+  }
+
+  #run .run-steps p {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  html.js #run .run-line > .rung[data-fill]:not(.in)::before,
+  html.js #run .run-line > .rung[data-fill]:not(.in)::after {
+    transform: none;
+  }
+}

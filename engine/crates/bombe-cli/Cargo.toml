@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[package]
+name = "bombe-cli"
+description = "The bombe command: puzzle info, search, share verification, selftest and bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bombe"
+path = "src/main.rs"
+
+[features]
+cuda = ["bombe-cuda/cuda"]
+
+[dependencies]
+bombe-core.workspace = true
+bombe-search.workspace = true
+bombe-cuda.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

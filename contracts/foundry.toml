@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+solc_version = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 10000
+
+[fuzz]
+runs = 1000
+
+[lint]
+# The linter's notes stay out of every build log; `forge lint` still runs it.
+lint_on_build = false
