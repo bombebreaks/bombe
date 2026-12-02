@@ -9,6 +9,7 @@ Brute-forcing Bitcoin puzzle #71 in the open.
 [Site](https://bombebreaks.com) · [Daily posts on X](https://x.com/bombebreaks) · [Check a day's log](https://bombebreaks.com/#verify)
 
 [![CI](https://github.com/bombebreaks/bombe/actions/workflows/ci.yml/badge.svg)](https://github.com/bombebreaks/bombe/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/bombebreaks/bombe/badge)](https://scorecard.dev/viewer/?uri=github.com/bombebreaks/bombe)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 </div>
@@ -214,6 +215,12 @@ benchmark.
 
 The site takes its live status from `VITE_STATUS_URL` at build time; without it, the site shows
 its pre-launch text. `npm run dev` serves it locally.
+
+Prebuilt `bombe` binaries for Linux and macOS, with the CPU backend, are on the
+[releases page](https://github.com/bombebreaks/bombe/releases). Each archive is listed in the
+release's `SHA256SUMS`, and GitHub attests how it was built:
+`gh attestation verify <archive> --repo bombebreaks/bombe`. With one, `bombe verify-shares <ledger>`
+re-checks a ledger without a Rust toolchain.
 
 ## Run your own
 
