@@ -3,7 +3,7 @@
   "chain_id": 4663,
   "rpc": "https://rpc.mainnet.chain.robinhood.com",
   "explorer": "https://robinhoodchain.blockscout.com",
-  "token": null,
+  "token": "0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9",
   "picks": null,
   "picks_from_block": null,
   "receipts": "0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50"

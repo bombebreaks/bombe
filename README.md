@@ -48,7 +48,7 @@ first can move the coins.
 
 | On Robinhood Chain (chain id 4663) | Address |
 |---|---|
-| $BOMBE | published at launch |
+| $BOMBE | [`0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9`](https://robinhoodchain.blockscout.com/token/0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9) |
 | `BombeReceipts` | [`0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50`](https://robinhoodchain.blockscout.com/address/0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50) |
 | `BombePicks` | not deployed yet |
 
@@ -120,7 +120,7 @@ prove that every key of a block was tried.
 ### The seed
 
 The order in which #71's 2^30 blocks are searched comes from one public seed: the hash of the first
-Bitcoin block mined after our post that Bombe is live. The time is read from the
+Bitcoin block mined after [our post that Bombe is live](https://x.com/bombebreaks/status/2128514142076317848). The time is read from the
 blocks themselves: the seed block is the first block above the chain tip at the moment of the post
 whose header time is later than the post's (normally the very next block). Nobody, including us,
 could know that hash in advance, so nobody could steer which part of #71 is searched first. The seed
@@ -128,7 +128,7 @@ string is that block hash exactly as block explorers print it: 64 lowercase hex 
 Every ledger line and day log carries it in `seed`, and anyone can recompute the whole order from it
 ([`order.rs`](engine/crates/bombe-search/src/order.rs)).
 
-Seed: set at launch. This line then gives the block's height and its hash.
+Seed: block 978637, `00000000000000000001be182021a114852e4ba306a6e610315deba036ea97ed`.
 
 ### Check the test log
 

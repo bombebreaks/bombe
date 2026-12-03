@@ -6,6 +6,7 @@ import snapshot from "../data/puzzles.json";
 import { add, project, ray, scale, type Vec3 } from "../gl/math";
 import { Stage } from "../gl/stage";
 import { wireLive } from "../live";
+import { wireCa } from "../ca";
 import { watchReveals } from "../system";
 import { smoothScroll } from "../smooth";
 import { climbRail } from "../rail";
@@ -215,6 +216,7 @@ function run(): void {
 
 run();
 wireLive();
+wireCa();
 smoothScroll();
 
 // The nav floats over the hero at the top of the page. Once the page moves, it stands on the ground, so no text

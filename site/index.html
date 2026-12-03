@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-run="live">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -62,7 +62,7 @@
           <span class="dot"><span class="pulse"></span></span>
           <span class="pill-word">Block</span> <b data-live="height" class="pending">&middot;&middot;&middot;</b>
         </span>
-        <span class="pill ca-pill" title="The token contract is published at launch">CA <b>at launch</b></span>
+        <a class="pill ca-pill" href="https://robinhoodchain.blockscout.com/token/0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9" target="_blank" rel="noopener" aria-label="$BOMBE contract 0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9 on the Robinhood Chain explorer">CA <b>0x3485…21e9</b></a>
         <a class="icon-link x-link" href="https://x.com/bombebreaks" target="_blank" rel="noopener" aria-label="Bombe on X">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M13.9 10.47 21.08 2.3h-1.7l-6.24 7.09L8.15 2.3H2.4l7.53 10.73L2.4 21.6h1.7l6.59-7.49 5.26 7.49h5.75l-7.8-11.13Zm-2.33 2.65-.76-1.07-6.08-8.5h2.62l4.9 6.85.76 1.07 6.37 8.9h-2.62l-5.2-7.25Z" />
@@ -91,6 +91,17 @@
         <canvas class="stage" aria-hidden="true"></canvas>
 
         <div class="copy">
+          <div class="ca-card reveal" style="--at: 1250ms; --rise: 8px" data-ca-card hidden>
+            <span class="ca-tag"><span class="dot"><span class="pulse"></span></span>$BOMBE is live</span>
+            <button class="ca-copy" type="button" data-ca-copy aria-label="Copy the $BOMBE contract address">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" /><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.1a1.6 1.6 0 0 0-1.6 1.6v5.8a1.6 1.6 0 0 0 1.6 1.6h.4" /></svg>
+              <span data-ca-word>Copy</span>
+            </button>
+            <a class="ca-scan" data-ca-scan target="_blank" rel="noopener" aria-label="The $BOMBE contract on the Robinhood Chain explorer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5" /></svg>
+            </a>
+            <code class="ca-addr" data-ca-addr></code>
+          </div>
           <h1 id="hero-title">
             <span class="l1" style="--at: 1350ms"><span><span class="glow-num" data-glow="903 BTC"><span data-open-btc>903</span> BTC</span> is locked in</span></span>
             <span class="l1" style="--at: 1450ms"><span>Bitcoin's puzzles.</span></span>
