@@ -16,9 +16,11 @@ export const openBtc = open.reduce((a, p) => a + p.sats, 0) / 1e8;
 // Puzzles above #70 whose public key the creator exposed in 2019 (every fifth one): kangaroo targets.
 export const exposed = (n: number): boolean => n > 70 && n % 5 === 0;
 
-// Keys a second for one GPU: Bombe's engine on one RTX 5090, measured on a full 2^40 block of solved #42 (30 Nov 2026,
-// 4,063 Mkeys/s). The static numbers in odds.html, crack.html and faq.html are this rate's; change them with it.
-export const GPU_RATE = 4.063e9;
+// Keys a second for one GPU: Bombe's engine on one RTX 5090 in the live search, the median of the 145 full 2^40
+// blocks in day 1's log (2026-12-03) after that day's kept kernel change: 184.7 s a block, 5,951 Mkeys/s (the
+// 30 Nov release bench was 4,063).
+// The static numbers in odds.html, crack.html and faq.html are this rate's; change them with it.
+export const GPU_RATE = 5.951e9;
 
 export const btc = (sats: number, digits = 3): string => (sats / 1e8).toFixed(digits);
 export const count = (n: number): string => new Intl.NumberFormat("en-US").format(n);

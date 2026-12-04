@@ -58,9 +58,9 @@ These are Bombe's only contracts. The checker and the site read the same address
 ## The odds
 
 **The odds are small, and nobody can promise a solve.** Puzzle #71 has no public key on chain, so
-the only way in is to try its 2^70 keys. At about 4.1 billion keys a second, one RTX 5090 tries
-about one 3.4-millionth of them a day, so each day has about a 1 in 3.4 million chance of finding
-the key. Trying them all would take about 9,200 years; finding the key takes half that on average.
+the only way in is to try its 2^70 keys. At about 6 billion keys a second, one RTX 5090 tries
+about one 2.3-millionth of them a day, so each day has about a 1 in 2.3 million chance of finding
+the key. Trying them all would take about 6,300 years; finding the key takes half that on average.
 
 Others race for the same puzzles. Bombe is not affiliated with the creator of the Bitcoin puzzle
 transaction, and nothing here is financial advice.
