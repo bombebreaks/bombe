@@ -19,7 +19,7 @@ with `sha256sum` alone.
 | Contract | Robinhood Chain (4663) | Since |
 |---|---|---|
 | `BombeReceipts` | [`0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50`](https://robinhoodchain.blockscout.com/address/0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50) | block 127,534,444, 1 Dec 2026 |
-| `BombePicks` | not deployed yet | |
+| `BombePicks` | [`0x27904ba285822B35a160f7E149c0AAeCfA886757`](https://robinhoodchain.blockscout.com/address/0x27904ba285822B35a160f7E149c0AAeCfA886757) | block 129,683,234, 4 Dec 2026 |
 
 Owner `0x5bb5430097Ac1E49DB40d6c47B376b8A8731c0f9`, agent
 `0x757693B563b3233cDC72B33A43F5AbAA58ECc95F`. The code on chain is this folder's `forge build`.

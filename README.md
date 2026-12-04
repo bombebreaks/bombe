@@ -34,7 +34,7 @@ first can move the coins.
   change instead.
 - **Each UTC day** closes into a log whose SHA-256 is posted on Robinhood Chain, so a log cannot
   be changed after the fact.
-- **Once burns open, holders burn $BOMBE** to pick the agent's next move from a fixed menu (a day
+- **Holders burn $BOMBE** to pick the agent's next move from a fixed menu (a day
   on another target or an experiment); the search stays on #71, and a burn never buys GPU time.
 - **Satoshi Watch** reads every new Bitcoin block and raises an alarm if a coin mined in one of
   the 21,953 blocks attributed to Satoshi by the "Patoshi" pattern moves. It only reads.
@@ -44,13 +44,14 @@ first can move the coins.
 - **From the launch:** the search on #71 with one RTX 5090, Satoshi Watch, and one day log with
   its receipt on Robinhood Chain for every UTC day. The first log covers the launch day and is
   posted after the first UTC midnight.
-- **Soon after the launch:** burns through `BombePicks`, and the boost.
+- **From 4 Dec 2026:** burns through `BombePicks`.
+- **Soon after the launch:** the boost.
 
 | On Robinhood Chain (chain id 4663) | Address |
 |---|---|
 | $BOMBE | [`0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9`](https://robinhoodchain.blockscout.com/token/0x3485A0B97069B9Bfc0FB1C2D61caf6b96Fe721e9) |
 | `BombeReceipts` | [`0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50`](https://robinhoodchain.blockscout.com/address/0xd97f458EE679B6e238Ed1008cd1bCfA341d2Ef50) |
-| `BombePicks` | not deployed yet |
+| `BombePicks` | [`0x27904ba285822B35a160f7E149c0AAeCfA886757`](https://robinhoodchain.blockscout.com/address/0x27904ba285822B35a160f7E149c0AAeCfA886757) |
 
 These are Bombe's only contracts. The checker and the site read the same addresses from
 [`agent/src/deployed.json`](agent/src/deployed.json).
@@ -157,7 +158,7 @@ starts with the required zero bits. A log that fails prints `FAIL` lines and exi
 ### Check a published day log
 
 For a published day log, leave out `--offline`: the checker also reads that day's receipt from
-Robinhood Chain and compares the hash, and once `BombePicks` is deployed it checks that the log
+Robinhood Chain and compares the hash, and it reads `BombePicks` to check that the log
 lists every burn of its day. It reads the contract addresses from
 [`agent/src/deployed.json`](agent/src/deployed.json) (`--contract` overrides the receipts
 address). Because the log is canonical JSON, `sha256sum` on the file alone gives the hash the

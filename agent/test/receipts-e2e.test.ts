@@ -70,7 +70,10 @@ test('anvil: deploy, close a day, post, verify, tamper', { skip, timeout: 60_000
   assert.match(r.receipt!.tx!, /^0x[0-9a-f]{64}$/);
   const logFile = join(cfg.outDir, `day-${dayDate(day)}.json`);
 
-  const ok = run(['src/verify.ts', logFile, '--rpc', rpcUrl, '--contract', contract]);
+  // anvil has no BombePicks: an address with no code reads as a day with no burns, so the checker never
+  // reaches for deployed.json's real one on chain 4663.
+  const local = ['--rpc', rpcUrl, '--contract', contract, '--chain-id', '31337', '--picks', `0x${'0'.repeat(39)}1`, '--from-block', '0'];
+  const ok = run(['src/verify.ts', logFile, ...local]);
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   assert.match(ok.stdout, /receipt matches/);
 
@@ -81,7 +84,7 @@ test('anvil: deploy, close a day, post, verify, tamper', { skip, timeout: 60_000
   const at = bytes.indexOf('"seconds":') + 10;
   bytes[at] = bytes[at] === 0x30 ? 0x31 : 0x30;
   writeFileSync(bad, bytes);
-  const fail = run(['src/verify.ts', bad, '--rpc', rpcUrl, '--contract', contract]);
+  const fail = run(['src/verify.ts', bad, ...local]);
   assert.equal(fail.status, 1, fail.stdout);
   assert.match(fail.stdout, /does not match the receipt/);
 

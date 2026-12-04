@@ -265,14 +265,14 @@ function mountVerify(): void {
     else row("shares", "skip", notReached);
 
     const p = issue("picks") ?? issue("burns");
-    if (src.test) row("burns", "skip", "None: burns open soon after the launch");
+    if (src.test) row("burns", "skip", "None: burns open with the launch");
     else if (p) row("burns", "fail", p);
     else if (!sum || !through("picks")) row("burns", "skip", notReached);
     else {
       const pick = sum.pick === null ? null : menu.options.find((o) => o.id === sum.pick);
       const n = sum.burns;
       const listed = n === 0 ? "No burns that day" : `${count(n)} ${n === 1 ? "burn" : "burns"}`;
-      if (burns === null) row("burns", "skip", listed, ": the burns on chain are checked once burns open", pick ? ` · pick: ${pick.title}` : "");
+      if (burns === null) row("burns", "skip", listed, ": the burns on chain are checked from the launch", pick ? ` · pick: ${pick.title}` : "");
       else if (!through("burns")) row("burns", "skip", notReached);
       else row("burns", "pass", listed, n === 0 ? ", none on chain either" : n === 1 ? ", on chain as listed" : ", each one on chain as listed", pick ? ` · pick: ${pick.title}` : "");
     }
